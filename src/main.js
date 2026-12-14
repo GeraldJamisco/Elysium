@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Timer } from 'three';
-import { scene, camera, renderer, controls, initRenderer, startLoop, setOrbitConfig } from './scene.js';
+import { scene, camera, renderer, controls, initRenderer, startLoop, setOrbitConfig, setRenderStep } from './scene.js';
+import { initPostFX, renderPostFX, setPostStage, setQuality, QUALITY_ORDER } from './postfx.js';
 import { buildGlobe, pickPin, pins, getPinScreen, state, buildStars } from './globe.js';
 import { planetMaps } from './planetmaps.js';
 import { buildAtmosphere, skyState } from './atmosphere.js';
@@ -9,7 +10,10 @@ import { buildBuildings, buildingRegistry } from './city/buildings.js';
 import { buildStreetKit } from './city/citykit.js';
 import { buildDistrict, district, districtSummary } from './city/district.js';
 import { finalizeArchitecture } from './city/architecture.js';
-import { buildInteriors, setInteriorContext, LOUNGE_INTERIOR, enterInterior, exitInterior } from './city/interiors.js';
+import { bookNear } from './city/interiors.js';
+import { buildInteriors, setInteriorContext, LOUNGE_INTERIOR, enterInterior, exitInterior,
+         nearestEntrance, getCurrentInterior, INTERIORS } from './city/interiors.js';
+import { buildSignage } from './city/signage.js';
 import { ProceduralWorld } from './procedural/chunk.js';
 import { segmentsNear, ROAD, ensureSettlementRoads } from './procedural/roads.js';
 import { walkLocation } from './nav/locator.js';
@@ -57,6 +61,14 @@ import { planetMaps as _pm } from './planetmaps.js';
 
 initRenderer();
 setInteriorContext(renderer, scene);
+// Post-processing composer owns the final draw (AO, bloom, grade, SMAA).
+initPostFX(renderer, scene, camera);
+setRenderStep(renderPostFX);
+// Honour the viewer's saved graphics preference (Q cycles it; see keydown).
+let _savedQuality = 'medium';
+try { _savedQuality = localStorage.getItem('elysium-quality') || 'medium'; } catch {}
+setQuality(_savedQuality);
+window.__elysiumQuality = _savedQuality;
 const timer = new Timer();
 
 const globeGroup = buildGlobe();
@@ -91,6 +103,11 @@ finalizeGround();
 // Phase 6: build enterable interiors after world assembly so they form their own
 // meshes (separate from the town-wide architecture buckets) and can be toggled.
 buildInteriors();
+
+// Signage & wayfinding: fascia names, blade emblems and door-address plaques
+// on the enterable places, so a place can be found and confirmed from the
+// street. Built after interiors so it reads the final district model.
+buildSignage();
 
 // Phase 10A: human presence.  Built last and kept entirely separate —
 // people READ the district, the road graph and the pedestrian network,
@@ -369,6 +386,20 @@ window.addEventListener('keydown', e => {
     return;
   }
 
+  // ---- Q: cycle graphics quality (High → Medium → Low → Potato) ----
+  // Ambient occlusion and bloom are the costly passes; this lets the player
+  // trade them off live for a smoother frame rate, and the choice is kept.
+  if (key === 'q' || key === 'Q') {
+    const cur = QUALITY_ORDER.indexOf(window.__elysiumQuality || 'medium');
+    const next = QUALITY_ORDER[(cur + 1) % QUALITY_ORDER.length];
+    setQuality(next);
+    window.__elysiumQuality = next;
+    try { localStorage.setItem('elysium-quality', next); } catch {}
+    const labels = { high: 'High', medium: 'Medium', low: 'Low', potato: 'Fastest' };
+    toast('Graphics: ' + (labels[next] || next));
+    return;
+  }
+
   // ---- P: drop a development marker ----
   //
   // A way to point at a defect from inside the world.  Press P wherever
@@ -393,7 +424,7 @@ window.addEventListener('keydown', e => {
     const junc = allJunctions()
       .filter(j => Math.hypot(j.x - pos.x, j.z - pos.z) < 25)
       .map(j => `${j.id}:${j.cls}/${j.control}`);
-    const where = walkLocation(pos.x, pos.z, ws.interiorId ? LOUNGE_INTERIOR.name : null);
+    const where = walkLocation(pos.x, pos.z, ws.interiorId ? (getCurrentInterior()?.name || null) : null);
 
     const mark = {
       n: marks.length + 1,
@@ -414,35 +445,66 @@ window.addEventListener('keydown', e => {
     return;
   }
 
-  // ---- E: interact with interior entrance/exit ----
+  /** The shelved book under the player's gaze, if they are at a shelf. */
+function bookAtGaze() {
+  const f = new THREE.Vector3();
+  camera.getWorldDirection(f);
+  const len = Math.hypot(f.x, f.z) || 1;
+  return bookNear(camera.position.x, camera.position.z, f.x / len, f.z / len);
+}
+
+// ---- E: interact with interior entrance/exit ----
   if (key === 'e' || key === 'E') {
     if (stageState.transition) return;
     if (!ws.active) return;
     if (ws.interiorId) {
-      // Inside — check if near exit door
-      const def = LOUNGE_INTERIOR;
-      const dx = camera.position.x - def.exitDoor.x;
-      const dz = camera.position.z - def.exitDoor.z;
-      if (dx * dx + dz * dz < 2.25) {
-        const pos = exitInterior();
-        ws.interiorId = null;
-        if (pos) { camera.position.x = pos.x; camera.position.z = pos.z; }
-        hideHint();
-        toast('Exited ' + def.name);
+      // Inside — an elevator ride takes priority over the exit door.
+      const def = getCurrentInterior();
+      if (def) {
+        if (def.elevator && def.floors > 1) {
+          const ex = camera.position.x - def.elevator.x;
+          const ez = camera.position.z - def.elevator.z;
+          if (ex * ex + ez * ez < 3.2) {
+            const nf = (ws.floor + 1) % def.floors;
+            ws.floor = nf;
+            ws.floorY = nf * def.floorH;
+            camera.position.x = def.elevator.exitX ?? def.elevator.x;
+            camera.position.z = def.elevator.exitZ ?? def.elevator.z;
+            camera.position.y = STAGES.walk.height + ws.floorY;
+            const names = ['Lobby', 'Gallery', 'Sky Lounge'];
+            toast(def.name + ' · ' + (names[nf] || ('Floor ' + nf)));
+            return;
+          }
+        }
+        // Exit door — only reachable from the ground floor.
+        if (ws.floor === 0) {
+          const dx = camera.position.x - def.exitDoor.x;
+          const dz = camera.position.z - def.exitDoor.z;
+          if (dx * dx + dz * dz < 2.25) {
+            const pos = exitInterior();
+            ws.interiorId = null;
+            ws.floor = 0; ws.floorY = 0;
+            if (pos) { camera.position.x = pos.x; camera.position.z = pos.z; }
+            hideHint();
+            toast('Exited ' + def.name);
+            return;
+          }
+        }
+        // Otherwise: take down whatever spine you are standing in front of.
+        const bk = bookAtGaze();
+        if (bk) toast('“' + bk.title + '” — ' + bk.author);
       }
     } else {
-      // Outside — check if near any interior entrance
-      const def = LOUNGE_INTERIOR;
-      const dx = camera.position.x - def.entrance.x;
-      const dz = camera.position.z - def.entrance.z;
-      if (dx * dx + dz * dz < 2.25) {
-        const pos = enterInterior('lounge');
+      // Outside — enter whichever registered interior's door we're at
+      const near = nearestEntrance(camera.position.x, camera.position.z, 2.25);
+      if (near) {
+        const pos = enterInterior(near.def.id);
         if (pos) {
-          ws.interiorId = 'lounge';
+          ws.interiorId = near.def.id;
           camera.position.x = pos.x;
           camera.position.z = pos.z;
           hideHint();
-          toast(def.name + ' · Veridian Cap');
+          toast(near.def.name + ' · Veridian Cap');
         }
       }
     }
@@ -602,17 +664,28 @@ startLoop(() => {
   // Phase 6: interior entrance/exit proximity detection for HUD hints
   if (ws.active && !stageState.transition) {
     if (ws.interiorId) {
-      const def = LOUNGE_INTERIOR;
-      const dx = camera.position.x - def.exitDoor.x;
-      const dz = camera.position.z - def.exitDoor.z;
-      if (dx * dx + dz * dz < 4.0) {
-        showHint('Press <span class="key">E</span> to exit', 0);
-      } else { hideHint(); }
+      const def = getCurrentInterior();
+      let shown = false;
+      if (def && def.elevator && def.floors > 1) {
+        const ex = camera.position.x - def.elevator.x;
+        const ez = camera.position.z - def.elevator.z;
+        if (ex * ex + ez * ez < 5.0) {
+          showHint('Press <span class="key">E</span> for the elevator', 0);
+          shown = true;
+        }
+      }
+      if (!shown && def && ws.floor === 0) {
+        const dx = camera.position.x - def.exitDoor.x;
+        const dz = camera.position.z - def.exitDoor.z;
+        if (dx * dx + dz * dz < 4.0) { showHint('Press <span class="key">E</span> to exit', 0); shown = true; }
+      }
+      if (!shown && bookAtGaze()) {
+        showHint('Press <span class="key">E</span> to read a spine', 0);
+        shown = true;
+      }
+      if (!shown) hideHint();
     } else {
-      const def = LOUNGE_INTERIOR;
-      const dx = camera.position.x - def.entrance.x;
-      const dz = camera.position.z - def.entrance.z;
-      if (dx * dx + dz * dz < 4.0) {
+      if (nearestEntrance(camera.position.x, camera.position.z, 4.0)) {
         showHint('Press <span class="key">E</span> to enter', 0);
       } else { hideHint(); }
     }
@@ -715,6 +788,8 @@ function setScenery(mode) {
   if (skyState.sun) skyState.sun.visible = surface;
   if (skyState.hemi) skyState.hemi.visible = surface;
   scene.fog = surface ? skyState.fog : null;
+  // AO/bloom are tuned per stage: full on the ground, pulled back in orbit.
+  setPostStage(surface ? (stageState.current === 'eagle' ? 'eagle' : 'walk') : 'orbit');
 }
 
 let showHint_timeout;
@@ -737,8 +812,65 @@ function toast(msg) {
 // Development markers dropped with the P key.
 const marks = [];
 
+// ---- Capture helpers (look-development harness) ----
+// A screenshot harness cannot drive this world through the UI: the render
+// loop saturates the main thread, so every scripted click and poll queues
+// behind a frame.  These let a harness stop the loop and jump straight to a
+// composed still: set the stage, place the camera, render exactly one frame.
+const capHarness = {
+  stopLoop() { renderer.setAnimationLoop(null); },
+  prune(dist = 260) {
+    PROC.maxGenDistance = dist; PROC.regionalGenDistance = dist;
+    PROC.unloadDistance = dist; PROC.lod1Dist = dist + 20; PROC.regionalMass = false;
+    try { procWorld.update(camera.position, 'walk'); } catch {}
+  },
+  orbit(dist = 150, ry = 0.3) {
+    setScenery('orbit');
+    stageState.current = 'orbit'; stageState.transition = false;
+    eagle.active = false; ws.active = false;
+    const gg = scene.getObjectByName('globe');
+    if (gg) gg.rotation.y = ry;
+    camera.position.set(dist * 0.62, dist * 0.52, dist * 0.59);
+    camera.lookAt(0, 6, 0);
+  },
+  eagle(dist, pitch, yaw, tx = 0, tz = 0) {
+    setScenery('surface');
+    stageState.current = 'eagle'; stageState.transition = false;
+    eagle.active = true; ws.active = false;
+    eagle.target.set(tx, 0, tz); eagle.distance = dist; eagle.pitch = pitch; eagle.yaw = yaw;
+    applyEagleCam();
+  },
+  walk(x, z, yaw) {
+    setScenery('surface');
+    stageState.current = 'walk'; stageState.transition = false;
+    ws.active = true; ws.interiorId = null; eagle.active = false;
+    camera.position.set(x, STAGES.walk.height, z);
+    camera.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+  },
+  interior(yaw = Math.PI / 2) {
+    setScenery('surface');
+    stageState.current = 'walk'; stageState.transition = false; ws.active = true;
+    const pos = enterInterior('lounge');
+    ws.interiorId = 'lounge';
+    if (pos) { camera.position.set(pos.x, STAGES.walk.height, pos.z); }
+    camera.quaternion.setFromEuler(new THREE.Euler(0, yaw, 0, 'YXZ'));
+  },
+  look(x, y, z, tx, ty, tz) {
+    camera.position.set(x, y, z);
+    camera.lookAt(tx, ty, tz);
+  },
+  renderOnce(n = 1) {
+    for (let i = 0; i < n; i++) {
+      if (skyState.mesh && skyState.mesh.visible) skyState.mesh.position.set(camera.position.x, 0, camera.position.z);
+      if (scene.fog) scene.fog.density = stageState.current === 'eagle' ? ATMOS.fogDensityEagle : ATMOS.fogDensity;
+      if (!ws.interiorId) { try { procWorld.update(camera.position, stageState.current); } catch {} }
+      renderPostFX();
+    }
+  },
+};
+
 window.MC = {
-  marks,
+  marks, cap: capHarness,
   marksJSON: () => { const t = JSON.stringify(marks, null, 1); console.log(t); return t; },
   scene, camera, renderer, stageState, eagle, ws, pins, getPinScreen,
   collisionRegistry,
@@ -789,6 +921,7 @@ window.MC = {
   planetStats: planetMaps().stats,
   hallDef: LOUNGE_INTERIOR,
   hallPanes: LOUNGE_INTERIOR._panes ? LOUNGE_INTERIOR._panes.length : -1,
+  interiors: INTERIORS, enterInterior, exitInterior,
   navPlaces: (settledSite() || {}).highlights || [],
   orbitSun: new THREE.Vector3(...ORBIT.sunDir).normalize(),
   THREE,

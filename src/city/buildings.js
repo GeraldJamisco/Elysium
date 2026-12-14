@@ -1,8 +1,8 @@
 import { ARCH, TOWN } from '../config.js';
 import { blockData } from './layout.js';
 import { collisionRegistry } from './collision.js';
-import { buildBuilding } from './facades.js';
-import { LOUNGE_INTERIOR } from './interiors.js';
+import { buildBuilding, SHOP_KEYS } from './facades.js';
+import { LOUNGE_INTERIOR, INTERIOR_TAGS } from './interiors.js';
 
 // ============================================================
 // BUILDINGS — Phase 3 placement, Phase 5 architecture
@@ -160,11 +160,17 @@ export function buildBuildings() {
     // the doorway is one object seen from both sides rather than a solid
     // plug of stone with a separate door drawn on each face.
     const tag = 'b@' + pl.cx.toFixed(1) + ',' + pl.cz.toFixed(1);
+    // A1 — give each commercial frontage a shop type, deterministically by
+    // position, so the same town always has the same high street.
+    const shopType = pl.family === 'commercial'
+      ? SHOP_KEYS[Math.abs(Math.floor(pl.cx * 3.7 + pl.cz * 7.3)) % SHOP_KEYS.length]
+      : null;
     const realH = buildBuilding({
       cx: pl.cx, cz: pl.cz, w: pl.w, d: pl.d, targetH: pl.h,
       family: pl.family, fronts: pl.fronts, entrance: pl.entrance,
       seed: hash(pl.cx, pl.cz),
-      seeThrough: tag === LOUNGE_INTERIOR.buildingTag,
+      seeThrough: INTERIOR_TAGS.has(tag),
+      shopType,
     });
     registerBuildingCollision(pl.cx, pl.cz, pl.w, pl.d, realH, pl.entrance);
     buildingRegistry.push({

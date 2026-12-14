@@ -1,0 +1,70 @@
+{
+  "eagle-140": {
+    "a-vs-b": {
+      "changedPercent": 0.27,
+      "regionWidth": 580,
+      "regionHeight": 515
+    },
+    "a-vs-c": {
+      "changedPercent": 1.86,
+      "regionWidth": 671,
+      "regionHeight": 568
+    },
+    "b-vs-c": {
+      "changedPercent": 1.84,
+      "regionWidth": 671,
+      "regionHeight": 568
+    }
+  },
+  "eagle-220": {
+    "a-vs-b": {
+      "changedPercent": 0.12,
+      "regionWidth": 379,
+      "regionHeight": 307
+    },
+    "a-vs-c": {
+      "changedPercent": 0.72,
+      "regionWidth": 413,
+      "regionHeight": 318
+    },
+    "b-vs-c": {
+      "changedPercent": 0.69,
+      "regionWidth": 413,
+      "regionHeight": 318
+    }
+  },
+  "eagle-340": {
+    "a-vs-b": {
+      "changedPercent": 0.08,
+      "regionWidth": 244,
+      "regionHeight": 195
+    },
+    "a-vs-c": {
+      "changedPercent": 0.33,
+      "regionWidth": 268,
+      "regionHeight": 201
+    },
+    "b-vs-c": {
+      "changedPercent": 0.3,
+      "regionWidth": 268,
+      "regionHeight": 201
+    }
+  },
+  "eagle-500": {
+    "a-vs-b": {
+      "changedPercent": 0.07,
+      "regionWidth": 166,
+      "regionHeight": 133
+    },
+    "a-vs-c": {
+      "changedPercent": 0.18,
+      "regionWidth": 182,
+      "regionHeight": 136
+    },
+    "b-vs-c": {
+      "changedPercent": 0.14,
+      "regionWidth": 182,
+      "regionHeight": 136
+    }
+  }
+}

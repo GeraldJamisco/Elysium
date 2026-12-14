@@ -128,7 +128,15 @@ function setCursor(i) {
 function onKey(e) {
   if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(cursor + 1); }
   else if (e.key === 'ArrowUp') { e.preventDefault(); setCursor(cursor - 1); }
-  else if (e.key === 'Enter') { e.preventDefault(); commit(cursor); }
+  else if (e.key === 'Enter') {
+    e.preventDefault();
+    // commit() closes the panel and blurs the input synchronously. Without
+    // stopping propagation here, this same keydown then reaches the global
+    // stage handler with isTyping() already false, and Enter descends into
+    // Walk immediately instead of only easing the Eagle survey.
+    e.stopPropagation();
+    commit(cursor);
+  }
   else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); setOpen(false); }
 }
 

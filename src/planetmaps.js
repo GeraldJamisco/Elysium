@@ -26,37 +26,42 @@ import {
 // space — come entirely from the coarse field.
 // ============================================================
 
-const OUT_W = 1024, OUT_H = 512;     // output map resolution
+const OUT_W = 2048, OUT_H = 1024;    // output map resolution (sharper continents)
 const FIELD_W = 400, FIELD_H = 200;  // geography evaluation grid
 
 // ---- Palette ----
-// Amarine is a green, livable world: the land ramp runs from a warm
-// dry grassland to a deep temperate forest, with rock and snow only
-// where the mountains actually rise.
+// Amarine is Earth-like: deep blue oceans, latitude-banded land biomes —
+// vivid tropics at the equator, arid sand through the subtropics, temperate
+// greens in the mid-latitudes, dark boreal and tundra toward the poles, and
+// ice at the caps. The spread by latitude and moisture is what makes a world
+// read as a real planet from orbit rather than one flat painted ball.
 const COL = {
-  // Ocean is most of the planet, so its value sets how bright the whole
-  // world reads. Pitched too dark, the lit hemisphere looks like it is
-  // already half in shadow.
-  oceanDeep:   [34, 76, 110],
-  oceanMid:    [48, 108, 142],
-  oceanShelf:  [62, 138, 156],
-  shallows:    [116, 184, 182],
-  strand:      [201, 188, 152],
-  // A wide spread from open grassland to closed forest: one flat green
-  // over a whole continent gives the eye nothing to read.
-  grassDry:    [176, 178, 108],
-  grassWet:    [124, 162, 86],
-  forest:      [76, 122, 66],
-  forestDeep:  [48, 88, 52],
-  upland:      [128, 130, 100],
-  rock:        [128, 124, 106],
-  scree:       [152, 149, 141],
-  snow:        [216, 222, 222],
-  ice:         [214, 228, 232],
-  // Worked land around the settlement: more uniform and a shade warmer
-  // than wild ground, which is how cultivation reads from orbit.
-  cultivated:  [150, 162, 100],
-  township:    [172, 170, 148],
+  // Ocean — deep, saturated Earth blue, lightening over the shelves.
+  oceanDeep:   [10, 34, 74],
+  oceanMid:    [16, 58, 108],
+  oceanShelf:  [26, 98, 146],
+  shallows:    [58, 150, 170],
+  strand:      [222, 208, 170],   // beach sand
+  // Land biomes, wet → dry and warm → cold. Natural greens — true green
+  // rather than luminous yellow-green — with the arid bands kept muted so the
+  // land reads believable, not acidic.
+  tropical:    [38, 96, 50],      // rainforest, deep natural green
+  tropicalLt:  [74, 128, 64],
+  temperate:   [70, 112, 66],     // temperate forest / meadow
+  grass:       [104, 138, 78],    // open grassland
+  savanna:     [146, 144, 96],    // dry savanna (muted, not luminous)
+  desertSand:  [196, 172, 124],   // sand sea
+  desertDeep:  [172, 134, 90],    // ochre rock desert
+  steppe:      [134, 142, 100],
+  boreal:      [50, 84, 60],       // dark boreal forest
+  tundra:      [126, 130, 112],    // cold scrub
+  upland:      [120, 110, 90],
+  rock:        [112, 100, 86],
+  scree:       [150, 143, 130],
+  snow:        [238, 242, 244],
+  ice:         [230, 238, 242],
+  cultivated:  [150, 160, 96],
+  township:    [170, 162, 142],
 };
 
 function mix(a, b, t) {
@@ -138,6 +143,9 @@ export function planetMaps() {
   const datImg = datCtx.createImageData(OUT_W, OUT_H);
   const D = datImg.data;
 
+  // Land elevation per output texel, for the relief normal map built below.
+  const elevBuf = new Float32Array(OUT_W * OUT_H);
+
   let landTexels = 0, weighted = 0, landWeighted = 0;
 
   for (let y = 0; y < OUT_H; y++) {
@@ -167,6 +175,7 @@ export function planetMaps() {
       let col;
       let water = 0;
       let snow = 0;
+      let elevH = 0;   // land height for the relief map (0 over water)
 
       if (elev <= 0) {
         water = 1;
@@ -179,36 +188,55 @@ export function planetMaps() {
         const near = Math.max(0, Math.min(1, (elev + 0.07) / 0.07));
         col = mix(COL.oceanDeep, COL.oceanMid, Math.max(Math.min(1, mass / 0.12), byDepth * 0.9));
         col = mix(col, COL.oceanShelf, shelf * shelf * 0.80);
-        col = mix(col, COL.shallows, shelf * near * near * 0.75);
+        col = mix(col, COL.shallows, shelf * near * near * 0.78);
       } else {
-        // ---- Land ----
+        // ---- Land: latitude + moisture biomes ----
+        elevH = elev;
         const m = Math.max(0, Math.min(1, moist));
-        // Base vegetation by moisture
-        const mm = Math.max(0, Math.min(1, (m - 0.34) * 1.9));
-        let g = mix(COL.grassDry, COL.grassWet, Math.min(1, mm * 1.7));
-        g = mix(g, COL.forest, Math.max(0, (mm - 0.42) * 1.9));
-        g = mix(g, COL.forestDeep, Math.max(0, (mm - 0.72) * 2.6));
 
-        // Strand: a narrow warm fringe at the waterline
-        const strand = Math.max(0, 1 - elev / 0.030);
-        g = mix(g, COL.strand, strand * 0.75);
+        // Climate proxies. `warm` peaks at the equator; `subtrop` peaks in the
+        // two subtropical high belts (~27°) where Earth's great deserts sit;
+        // `arid` is dryness, amplified under those highs.
+        const warm   = Math.max(0, Math.min(1, (1 - latAbs / 62)));
+        const subtrop = Math.exp(-Math.pow((latAbs - 27) / 11, 2));
+        const arid   = Math.max(0, Math.min(1, (1 - m) * (0.45 + 0.95 * subtrop)));
+        const tropWet = Math.max(0, Math.min(1, (1 - latAbs / 24))) * Math.max(0, Math.min(1, (m - 0.42) * 2.2));
+        const cold   = Math.max(0, Math.min(1, (latAbs - 44) / 22));
 
-        // Relief: grassland gives way to upland, rock, then scree.
-        // Thresholds track the measured elevation distribution — most land
-        // sits under 0.30, so the rock bands start where mountains actually
-        // are rather than across every continental interior.
+        // Base vegetation by moisture, warm-biased.
+        let g = mix(COL.steppe, COL.grass, Math.min(1, m * 1.5));
+        g = mix(g, COL.temperate, Math.max(0, Math.min(1, (m - 0.4) * 1.9)));
+
+        // Wet tropics: vivid green near the equator.
+        let trop = mix(COL.tropicalLt, COL.tropical, 0.55);
+        g = mix(g, trop, tropWet * 0.9);
+
+        // Drylands: savanna → sand → ochre as aridity climbs.
+        g = mix(g, COL.savanna, Math.min(1, arid * 1.2) * 0.7);
+        g = mix(g, COL.desertSand, Math.max(0, Math.min(1, (arid - 0.45) / 0.35)));
+        g = mix(g, COL.desertDeep, Math.max(0, Math.min(1, (arid - 0.72) / 0.28)) * 0.7);
+
+        // Cold forests and tundra toward the poles.
+        g = mix(g, COL.boreal, cold * Math.min(1, m * 1.4) * 0.7);
+        g = mix(g, COL.tundra, Math.max(0, Math.min(1, (latAbs - 54) / 12)) * 0.75);
+
+        // Strand: a narrow warm fringe at the waterline.
+        const strand = Math.max(0, 1 - elev / 0.028);
+        g = mix(g, COL.strand, strand * 0.72);
+
+        // Relief: vegetation gives way to upland, rock, then scree.
         g = mix(g, COL.upland, Math.max(0, Math.min(1, (elev - 0.24) / 0.13)));
         g = mix(g, COL.rock, Math.max(0, Math.min(1, (elev - 0.37) / 0.13)));
         g = mix(g, COL.scree, Math.max(0, Math.min(1, (elev - 0.50) / 0.12)));
 
-        // Snowline drops toward the poles
-        const snowAt = 0.62 - Math.max(0, (latAbs - 30)) * 0.0058;
+        // Snowline drops toward the poles.
+        const snowAt = 0.62 - Math.max(0, (latAbs - 30)) * 0.0060;
         snow = Math.max(0, Math.min(1, (elev - snowAt) / 0.13));
         g = mix(g, COL.snow, snow);
 
-        // Poleward cooling: colour drifts grey-green before the ice starts
-        const cold = Math.max(0, Math.min(1, (latAbs - 46) / 26));
-        g = mix(g, [136, 148, 138], cold * 0.45);
+        // Fine intra-biome tonal break-up so no biome is a flat fill.
+        const mott = 0.90 + 0.20 * (fbm2(nx * 1.7 + 13, ny * 1.7, 3) * 0.5 + 0.5);
+        g = [g[0] * mott, g[1] * mott, g[2] * mott];
 
         col = g;
         landTexels++;
@@ -256,6 +284,7 @@ export function planetMaps() {
       D[i + 1] = Math.round(lights * 255);
       D[i + 2] = Math.round(Math.min(1, snow) * 255);
       D[i + 3] = 255;
+      elevBuf[y * OUT_W + x] = elevH;
 
       weighted += cosLat;
       if (elev > 0) landWeighted += cosLat;
@@ -264,6 +293,42 @@ export function planetMaps() {
 
   albCtx.putImageData(albImg, 0, 0);
   datCtx.putImageData(datImg, 0, 0);
+
+  // ---- Relief normal map ----
+  // Tangent-space normal from the land-height gradient, so mountain ranges and
+  // continental relief catch the sun and throw shadow as the planet turns —
+  // the cue that most separates a real planet from a painted ball. Longitude
+  // wraps; the gradient is scaled by 1/cos(lat) so relief doesn't smear toward
+  // the poles.
+  const nrmCanvas = document.createElement('canvas');
+  nrmCanvas.width = OUT_W; nrmCanvas.height = OUT_H;
+  const nrmCtx = nrmCanvas.getContext('2d');
+  const nrmImg = nrmCtx.createImageData(OUT_W, OUT_H);
+  const Nb = nrmImg.data;
+  const STRENGTH = 2.6;
+  for (let y = 0; y < OUT_H; y++) {
+    const lat = 90 - (y + 0.5) / OUT_H * 180;
+    const invCos = 1 / Math.max(0.25, Math.cos(lat * Math.PI / 180));
+    const yn = Math.max(0, y - 1), ys = Math.min(OUT_H - 1, y + 1);
+    for (let x = 0; x < OUT_W; x++) {
+      const xw = (x - 1 + OUT_W) % OUT_W, xe = (x + 1) % OUT_W;
+      const hL = elevBuf[y * OUT_W + xw], hR = elevBuf[y * OUT_W + xe];
+      const hU = elevBuf[yn * OUT_W + x], hD = elevBuf[ys * OUT_W + x];
+      // Gradient; only land carries relief (ocean height is 0 → flat normal).
+      const gx = (hR - hL) * STRENGTH * invCos;
+      const gy = (hD - hU) * STRENGTH;
+      // Normal = normalize(-gx, -gy, 1)
+      let nxv = -gx, nyv = -gy, nzv = 1;
+      const len = Math.sqrt(nxv * nxv + nyv * nyv + nzv * nzv) || 1;
+      nxv /= len; nyv /= len; nzv /= len;
+      const i = (y * OUT_W + x) * 4;
+      Nb[i]     = Math.round((nxv * 0.5 + 0.5) * 255);
+      Nb[i + 1] = Math.round((nyv * 0.5 + 0.5) * 255);
+      Nb[i + 2] = Math.round((nzv * 0.5 + 0.5) * 255);
+      Nb[i + 3] = 255;
+    }
+  }
+  nrmCtx.putImageData(nrmImg, 0, 0);
 
   const albedo = new THREE.CanvasTexture(albCanvas);
   albedo.colorSpace = THREE.SRGBColorSpace;
@@ -274,9 +339,14 @@ export function planetMaps() {
   data.colorSpace = THREE.NoColorSpace;   // mask data, never colour-managed
   data.wrapS = THREE.RepeatWrapping;
 
+  const normal = new THREE.CanvasTexture(nrmCanvas);
+  normal.colorSpace = THREE.NoColorSpace;
+  normal.wrapS = THREE.RepeatWrapping;
+  normal.anisotropy = 4;
+
   const t1 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
   _cache = {
-    albedo, data,
+    albedo, data, normal,
     stats: {
       ms: Math.round(t1 - t0),
       landPercent: +(landWeighted / weighted * 100).toFixed(1),

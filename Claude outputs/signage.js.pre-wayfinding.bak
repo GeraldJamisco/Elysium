@@ -1,0 +1,208 @@
+import * as THREE from 'three';
+import { scene } from '../scene.js';
+import { district } from './district.js';
+
+// ============================================================
+// ELYSIUM — SIGNAGE & WAYFINDING
+//
+// Findability is Elysium's product, not decoration: a sender gives an address
+// ("Meridian Cut, Door 3") and the world must let the recipient CONFIRM they
+// have arrived. So every enterable place carries three diegetic things —
+//
+//   FASCIA   the place's name across the frontage, lit, read head-on.
+//   BLADE    a sign projecting from the wall with the place's EMBLEM, read
+//            down the street at an angle before you can read any text.
+//   PLAQUE   a door address — "MERIDIAN CUT · Door 3" — the literal key a
+//            message will reference.
+//
+// No minimap, no HUD pins: orientation lives in the world as craft. Signs are
+// their own small textured meshes (a handful of extra draw calls), self-lit
+// via an emissive map so they read in daylight and at dusk alike.
+// ============================================================
+
+// Door addresses are deliberate, memorable numbers — the thing a sender says.
+const SIGNS = [
+  { tag: 'b@12.3,-40.7',  name: 'Meridian Books',  short: 'BOOKS', glyph: 'book',  door: 3, ink: '#f3ead3', accent: '#c9a24a', signY: 4.15, board: '#2c3a46' },
+  { tag: 'b@-12.1,-40.9', name: 'The Hollow Bean',  short: 'CAFÉ',  glyph: 'cup',   door: 5, ink: '#fbf2dd', accent: '#d7a85a', signY: 4.15, board: '#55402e' },
+  { tag: 'b@-44.5,-8.5',  name: 'Community Hall',   short: 'HALL',  glyph: 'civic', door: 1, ink: '#f5efe0', accent: '#b7913f', signY: 4.35, board: '#3b4a3f' },
+  { tag: 'b@42.6,-10.4',  name: 'Meridian Spire',   short: 'SPIRE', glyph: 'tower', door: 7, ink: '#eef2f6', accent: '#9fb2bf', signY: 4.55, board: '#2f3b44' },
+];
+const SETTLEMENT = 'Meridian Cut';
+
+// ---- Emblems (drawn, so they render anywhere) ------------------------------
+function glyphBook(c, x, y, s, col) {
+  c.save(); c.translate(x, y); c.lineWidth = s * 0.05; c.strokeStyle = col; c.fillStyle = col;
+  // two covers meeting at a spine, pages fanned
+  c.beginPath();
+  c.moveTo(-s * 0.9, -s * 0.55); c.lineTo(-0.06 * s, -s * 0.7); c.lineTo(-0.06 * s, s * 0.6); c.lineTo(-s * 0.9, s * 0.45); c.closePath();
+  c.moveTo(s * 0.9, -s * 0.55); c.lineTo(0.06 * s, -s * 0.7); c.lineTo(0.06 * s, s * 0.6); c.lineTo(s * 0.9, s * 0.45); c.closePath();
+  c.stroke();
+  c.globalAlpha = 0.35;
+  for (let i = 1; i <= 3; i++) { c.beginPath(); c.moveTo(-s * (0.78 - i * 0.16), -s * (0.45 - i * 0.03)); c.lineTo(-s * 0.14, -s * (0.52 - i * 0.03)); c.stroke(); c.beginPath(); c.moveTo(s * (0.78 - i * 0.16), -s * (0.45 - i * 0.03)); c.lineTo(s * 0.14, -s * (0.52 - i * 0.03)); c.stroke(); }
+  c.restore();
+}
+function glyphCup(c, x, y, s, col) {
+  c.save(); c.translate(x, y); c.lineWidth = s * 0.06; c.strokeStyle = col; c.fillStyle = col;
+  // steam
+  c.globalAlpha = 0.5;
+  for (const sx of [-s * 0.3, 0, s * 0.3]) { c.beginPath(); c.moveTo(sx, -s * 0.5); c.bezierCurveTo(sx + s * 0.18, -s * 0.7, sx - s * 0.18, -s * 0.85, sx, -s * 1.05); c.stroke(); }
+  c.globalAlpha = 1;
+  // cup body
+  c.beginPath(); c.moveTo(-s * 0.55, -s * 0.2); c.lineTo(s * 0.5, -s * 0.2); c.lineTo(s * 0.34, s * 0.55); c.lineTo(-s * 0.39, s * 0.55); c.closePath(); c.stroke();
+  // handle
+  c.beginPath(); c.arc(s * 0.6, s * 0.1, s * 0.26, -Math.PI * 0.6, Math.PI * 0.6); c.stroke();
+  // saucer
+  c.beginPath(); c.ellipse(0, s * 0.72, s * 0.7, s * 0.14, 0, 0, Math.PI * 2); c.stroke();
+  c.restore();
+}
+function glyphCivic(c, x, y, s, col) {
+  c.save(); c.translate(x, y); c.lineWidth = s * 0.05; c.strokeStyle = col; c.fillStyle = col;
+  // pediment
+  c.beginPath(); c.moveTo(-s * 0.95, -s * 0.3); c.lineTo(0, -s * 0.75); c.lineTo(s * 0.95, -s * 0.3); c.closePath(); c.stroke();
+  // architrave
+  c.strokeRect(-s * 0.85, -s * 0.28, s * 1.7, s * 0.14);
+  // columns
+  for (let i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(i * s * 0.34, -s * 0.1); c.lineTo(i * s * 0.34, s * 0.6); c.stroke(); }
+  // base
+  c.strokeRect(-s * 0.9, s * 0.6, s * 1.8, s * 0.12);
+  c.restore();
+}
+function glyphTower(c, x, y, s, col) {
+  c.save(); c.translate(x, y); c.lineWidth = s * 0.055; c.strokeStyle = col; c.fillStyle = col;
+  // tapered tower with setbacks
+  c.beginPath(); c.moveTo(-s * 0.4, s * 0.8); c.lineTo(-s * 0.3, -s * 0.2); c.lineTo(-s * 0.18, -s * 0.55); c.lineTo(s * 0.18, -s * 0.55); c.lineTo(s * 0.3, -s * 0.2); c.lineTo(s * 0.4, s * 0.8); c.closePath(); c.stroke();
+  // mast + light
+  c.beginPath(); c.moveTo(0, -s * 0.55); c.lineTo(0, -s * 0.9); c.stroke();
+  c.beginPath(); c.arc(0, -s * 0.98, s * 0.09, 0, Math.PI * 2); c.fill();
+  // window rows
+  c.globalAlpha = 0.4;
+  for (let r = 0; r < 4; r++) { const yy = -s * 0.1 + r * s * 0.22, w = s * (0.22 + r * 0.03); c.beginPath(); c.moveTo(-w, yy); c.lineTo(w, yy); c.stroke(); }
+  c.restore();
+}
+const GLYPHS = { book: glyphBook, cup: glyphCup, civic: glyphCivic, tower: glyphTower };
+
+// ---- Canvas helpers --------------------------------------------------------
+function cv(w, h) { const el = document.createElement('canvas'); el.width = w; el.height = h; return el; }
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+
+function fasciaCanvas(s) {
+  const W = 1024, H = 216, el = cv(W, H), c = el.getContext('2d');
+  // painted board
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, shade(s.board, 12)); g.addColorStop(1, shade(s.board, -14));
+  c.fillStyle = g; roundRect(c, 6, 6, W - 12, H - 12, 16); c.fill();
+  // inner keyline
+  c.strokeStyle = s.accent; c.lineWidth = 3; roundRect(c, 20, 20, W - 40, H - 40, 10); c.stroke();
+  // emblem at left
+  c.save(); c.translate(120, H / 2); GLYPHS[s.glyph](c, 0, 0, 62, s.accent); c.restore();
+  // name
+  c.fillStyle = s.ink; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `600 ${H * 0.42}px Georgia, 'Times New Roman', serif`;
+  c.fillText(s.name, (W + 150) / 2, H / 2 + 4);
+  return el;
+}
+function bladeCanvas(s) {
+  const W = 300, H = 380, el = cv(W, H), c = el.getContext('2d');
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, shade(s.board, 14)); g.addColorStop(1, shade(s.board, -16));
+  c.fillStyle = g; roundRect(c, 8, 8, W - 16, H - 16, 18); c.fill();
+  c.strokeStyle = s.accent; c.lineWidth = 4; roundRect(c, 22, 22, W - 44, H - 44, 12); c.stroke();
+  c.save(); c.translate(W / 2, H * 0.40); GLYPHS[s.glyph](c, 0, 0, 92, s.ink); c.restore();
+  c.fillStyle = s.accent; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.font = `700 ${W * 0.17}px Arial, sans-serif`;
+  c.fillText(s.short, W / 2, H * 0.80);
+  return el;
+}
+function plaqueCanvas(s) {
+  const W = 512, H = 236, el = cv(W, H), c = el.getContext('2d');
+  // brushed metal
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d7d2c6'); g.addColorStop(0.5, '#c3bdae'); g.addColorStop(1, '#aaa394');
+  c.fillStyle = g; roundRect(c, 4, 4, W - 8, H - 8, 14); c.fill();
+  c.strokeStyle = '#8c846f'; c.lineWidth = 3; roundRect(c, 16, 16, W - 32, H - 32, 8); c.stroke();
+  c.fillStyle = '#4a4436'; c.textAlign = 'center';
+  c.font = `600 ${H * 0.16}px Arial, sans-serif`; c.textBaseline = 'top';
+  c.fillText(SETTLEMENT.toUpperCase(), W / 2, 34); c.save();
+  c.strokeStyle = '#8c846f'; c.lineWidth = 2; c.beginPath(); c.moveTo(W * 0.3, 78); c.lineTo(W * 0.7, 78); c.stroke(); c.restore();
+  c.fillStyle = '#2f2a20'; c.font = `700 ${H * 0.30}px Georgia, serif`; c.textBaseline = 'middle';
+  c.fillText('Door ' + s.door, W / 2, H * 0.56);
+  c.fillStyle = '#5a5241'; c.font = `500 ${H * 0.12}px Georgia, serif`; c.textBaseline = 'bottom';
+  c.fillText(s.name, W / 2, H - 26);
+  return el;
+}
+
+function shade(hex, amt) {
+  const h = hex.replace('#', '').slice(0, 6);
+  let r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+  r = Math.max(0, Math.min(255, r + amt)); g = Math.max(0, Math.min(255, g + amt)); b = Math.max(0, Math.min(255, b + amt));
+  return `rgb(${r},${g},${b})`;
+}
+
+function signPlane(canvas, w, h, { emissive = 0.6, double = false } = {}) {
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.anisotropy = 8; tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshStandardMaterial({
+    map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: emissive,
+    roughness: 0.55, metalness: 0.0, side: double ? THREE.DoubleSide : THREE.FrontSide, transparent: true,
+  });
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+}
+
+// ---- Build -----------------------------------------------------------------
+export function buildSignage() {
+  const group = new THREE.Group();
+  group.name = 'signage';
+  const byTag = new Map((district.buildings || []).map(b => [b.tag, b]));
+
+  for (const s of SIGNS) {
+    const b = byTag.get(s.tag);
+    if (!b) continue;
+    const e = b.entrance;
+    const n = new THREE.Vector2(e.dx, e.dz).normalize();   // outward normal
+    const t = new THREE.Vector2(-n.y, n.x);                 // along the facade
+    const half = Math.abs(n.x) > Math.abs(n.y) ? b.w / 2 : b.d / 2;
+    // façade surface point at the door's lateral position
+    const fx = Math.abs(n.x) > Math.abs(n.y) ? b.cx + n.x * half : e.x;
+    const fz = Math.abs(n.x) > Math.abs(n.y) ? e.z : b.cz + n.y * half;
+    const faceRot = Math.atan2(n.x, n.y);
+    const bladeRot = Math.atan2(t.x, t.y);
+
+    // FASCIA — name across the frontage.
+    {
+      const m = signPlane(fasciaCanvas(s), 3.9, 0.82, { emissive: 0.62 });
+      m.position.set(fx + n.x * 0.1, s.signY, fz + n.y * 0.1);
+      m.rotation.y = faceRot;
+      // dark reveal board just behind for depth
+      const back = new THREE.Mesh(new THREE.BoxGeometry(4.1, 1.0, 0.1),
+        new THREE.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.8 }));
+      back.position.set(fx + n.x * 0.04, s.signY, fz + n.y * 0.04); back.rotation.y = faceRot;
+      group.add(back, m);
+    }
+
+    // BLADE — emblem projecting into the street past the awning, double-sided.
+    {
+      const proj = 1.35, by = s.signY - 0.15;
+      const m = signPlane(bladeCanvas(s), 0.9, 1.12, { emissive: 0.72, double: true });
+      m.position.set(fx + n.x * proj, by, fz + n.y * proj);
+      m.rotation.y = bladeRot;
+      // bracket arm + top bar
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(proj + 0.1, 0.06, 0.06),
+        new THREE.MeshStandardMaterial({ color: 0x3a3a3a, metalness: 0.6, roughness: 0.5 }));
+      arm.position.set(fx + n.x * (proj / 2), by + 0.63, fz + n.y * (proj / 2)); arm.rotation.y = faceRot;
+      group.add(arm, m);
+    }
+
+    // PLAQUE — the door address, at eye level on the pier beside the door,
+    // kept at the front plane so the recessed shopfront doesn't hide it.
+    {
+      const off = 1.45;
+      const m = signPlane(plaqueCanvas(s), 0.72, 0.33, { emissive: 0.4 });
+      m.position.set(fx + n.x * 0.14 + t.x * off, 1.72, fz + n.y * 0.14 + t.y * off);
+      m.rotation.y = faceRot;
+      group.add(m);
+    }
+  }
+
+  scene.add(group);
+  return group;
+}

@@ -57,8 +57,9 @@ export function pavingTex(seed = 11) {
   const n = 2;                       // slabs per tile edge (tile = 2 m)
   const s = w / n;
   for (let iy = 0; iy < n; iy++) for (let ix = 0; ix < n; ix++) {
-    const v = 188 + Math.floor(r() * 16);
-    g.fillStyle = `rgb(${v + 8},${v + 3},${v - 12})`;
+    // Light, neutral concrete — not the warm yellow it used to carry.
+    const v = 196 + Math.floor(r() * 14);
+    g.fillStyle = `rgb(${v + 1},${v + 2},${v})`;
     g.fillRect(ix * s, iy * s, s, s);
   }
   // Grain

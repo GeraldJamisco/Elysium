@@ -30,21 +30,77 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 // calls and four shadow draw calls, whatever the detail level.
 // ============================================================
 
+// ---- Procedural surface detail ----
+// The whole settlement draws in four meshes with no texture coordinates, so
+// it cannot carry image maps.  Instead the opaque material is given a cheap
+// world-space value-noise in its shader: it breaks the flat "clay" look that
+// a single matte albedo always has, by mottling the colour (weathering and
+// soiling), varying the roughness (wet/dry, worn/clean), and lifting a faint
+// bump off the surface so raking light has something to catch.  All of it is
+// arithmetic on the fragment's world position — no texture fetch — so it is
+// nearly free even under software GL.
+export function installSurfaceDetail(mat, opt = {}) {
+  const amt = opt.amount ?? 1.0;
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uDetail = { value: amt };
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vWPos;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n  vWPos = (modelMatrix * vec4(transformed,1.0)).xyz;');
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+        varying vec3 vWPos; uniform float uDetail;
+        float h21(vec2 p){ p=fract(p*vec2(127.31,311.7)); p+=dot(p,p+34.21); return fract(p.x*p.y); }
+        float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);
+          float a=h21(i),b=h21(i+vec2(1,0)),c=h21(i+vec2(0,1)),d=h21(i+vec2(1,1));
+          return mix(mix(a,b,f.x),mix(c,d,f.x),f.y); }
+        float fbm(vec2 p){ return 0.6*vn(p)+0.3*vn(p*2.03+7.1)+0.15*vn(p*4.11+19.3); }`)
+      // Colour mottle: a two-scale weathering field on the world XZ plane plus a
+      // faint vertical streak, so walls soil and fade rather than reading as one
+      // plastic tone.  Kept subtle — a multiply around 1.0.
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        {
+          float weather = fbm(vWPos.xz * 0.55);
+          float fine    = vn(vWPos.xz * 2.7 + vWPos.y * 0.6);
+          float streak  = vn(vec2(vWPos.x*3.1 + vWPos.z*3.1, vWPos.y*0.22));
+          float m = 1.0 + uDetail * ((weather-0.5)*0.17 + (fine-0.5)*0.09 - streak*0.05);
+          diffuseColor.rgb *= clamp(m, 0.78, 1.12);
+        }`)
+      // Roughness break-up: micro variation so highlights aren't a uniform sheen.
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = clamp(roughnessFactor + uDetail*(fbm(vWPos.xz*1.6)-0.5)*0.28, 0.32, 1.0);`)
+      // Faint procedural bump: perturb the shading normal by the gradient of the
+      // noise, using screen-space derivatives of world position.  Amplitude is
+      // small — this is grain and trowel texture, not stucco relief.
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        {
+          vec3 dpx = dFdx(vWPos), dpy = dFdy(vWPos);
+          float e = 0.06;
+          float n0 = fbm(vWPos.xz*1.9);
+          float nx = fbm((vWPos.xz+vec2(e,0.0))*1.9) - n0;
+          float nz = fbm((vWPos.xz+vec2(0.0,e))*1.9) - n0;
+          vec3 bump = normalize(cross(dpy,dpx));
+          normal = normalize(normal - uDetail*0.5*(nx*normalize(dpx)+nz*normalize(dpy)));
+        }`);
+  };
+  mat.customProgramCacheKey = () => 'surfaceDetail' + amt.toFixed(2);
+  return mat;
+}
+
 // ---- Shared materials (the complete architectural palette) ----
 export const ARCH_MAT = {
-  opaque: new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 0.85, metalness: 0.02,
-  }),
+  opaque: installSurfaceDetail(new THREE.MeshStandardMaterial({
+    vertexColors: true, roughness: 0.88, metalness: 0.02, envMapIntensity: 0.9,
+  }), { amount: 1.0 }),
   glass: new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 0.10, metalness: 0.22,
-    envMapIntensity: 2.2,
+    vertexColors: true, roughness: 0.08, metalness: 0.30,
+    envMapIntensity: 2.6,
   }),
   metal: new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 0.38, metalness: 0.75,
-    envMapIntensity: 1.4,
+    vertexColors: true, roughness: 0.36, metalness: 0.78,
+    envMapIntensity: 1.5,
   }),
   foliage: new THREE.MeshStandardMaterial({
-    vertexColors: true, roughness: 0.94, metalness: 0,
+    vertexColors: true, roughness: 0.92, metalness: 0,
   }),
   // Lit glazing and lamp lenses. Kept dim by day — an emissive panel bright
   // enough to read at night looks like painted card at four in the afternoon.
@@ -99,7 +155,9 @@ export function part(geo, bucket, color, opt = {}) {
     if (grade || gradeY) {
       const [y0, y1] = gradeY || [0, 4.5];
       const y = pos.getY(i);
-      k = 0.74 + 0.26 * Math.min(1, Math.max(0, (y - y0) / (y1 - y0)));
+      // Floor lifted from 0.74 to 0.82: contact shading still reads, but
+      // undersides (and foliage) no longer crush to an excessively dark base.
+      k = 0.82 + 0.18 * Math.min(1, Math.max(0, (y - y0) / (y1 - y0)));
     }
     col[i * 3] = r * k; col[i * 3 + 1] = g * k; col[i * 3 + 2] = b * k;
   }

@@ -49,7 +49,7 @@ The historical claims are **mostly accurate but not exactly current**:
 | Amarine planet | **Verified** |
 | Veridian Cap is the first settlement | **Verified** in the running world and site register |
 | Orbit → Eagle → Walk | **Verified** |
-| Place discovery and search/navigation | **Verified**, with one Enter-key input defect |
+| Place discovery and search/navigation | **Verified**; the Enter-key conflict was fixed and regression-tested in the post-fix addendum |
 | Spatial grammar and regional zones | **Verified** structurally; seven zone labels sampled |
 | Classified connected road network | **Verified at the 900 m audit scope**: 410/410 nodes, one component |
 | Signals / roundabouts / crossings | **Verified**: 9 signal-controlled, 2 roundabouts, 63 crossing-controlled junctions |
@@ -260,6 +260,8 @@ Clicking the same result instead of pressing Enter keeps the stage in Eagle and 
 
 This is a small, well-localized input bug. It should not be fixed as part of this audit, and it should be covered by a regression test when fixed.
 
+**Post-fix status (20 October 2026):** Fixed in a follow-up defect task. The original failure and the corrected run are retained in the post-fix addendum below.
+
 ### D2 — Eagle human presence is not visually legible
 
 **Severity:** High for the Phase 10A objective  
@@ -468,6 +470,32 @@ Do **not** start Phase 10A.2 implementation from this report alone. The recommen
 
 ---
 
+## Post-fix addendum — search Enter conflict
+
+**Status:** Fixed and regression-tested on 20 October 2026.
+
+**Root cause confirmed:** the search field's `keydown` listener handles Enter, calls `preventDefault()`, and commits the result. `commit()` closes the panel and synchronously blurs the input. The same `keydown` then bubbles to the global `window` listener; `isTyping()` is now false because the input is no longer focused, so the global Enter branch descends from Eagle. Because `goToPlace()` had already set `pendingArrival`, the player is placed directly at the place instead of remaining in the survey.
+
+**Fix:** in `src/nav/search.js`, the Enter branch now calls `e.stopPropagation()` before `commit(cursor)`, matching the existing Escape branch. This prevents the committed search key from reaching the global stage handler. Clicking a result is unchanged, and F/Enter outside the search field still descend normally.
+
+**Regression test:** `qa/search-enter.cjs` passed **28/28 checks** with `SEARCH_ENTER_EXIT=0`:
+
+- Hall via keyboard: stage remains Eagle, search closes, arrival instruction shows, target eases toward the Hall, no automatic descent.
+- Hall via result click: same behavior, including target easing.
+- The Green, Lantern Row and The Reach Road: search and explicit-F arrival all work.
+- Enter outside search still descends to Walk.
+- No new console errors.
+
+Evidence: `qa/audit-20261020/search-enter-before.log` (pre-fix failures), `qa/audit-20261020/search-enter-fixed2.log` (post-fix pass), and `qa/audit-20261020/search-enter-fixed.log` (an earlier post-fix run that covered the first 25 checks before the log was interrupted).
+
+**Acceptance:** the post-fix exact `mc-acceptance.cjs` run passed **65/65** with console errors `NONE` (`qa/audit-20261020/acceptance-after-search-fix.log`). This does not retire the check-51 timing issue: the audit run failed the same check at `pos=-22,2,-30.9`, while this run passed at `pos=-22,2,-31.1`, barely over the unchanged 0.3 m threshold after the unchanged fixed 4-second wait. The result is still environment-sensitive under SwiftShader.
+
+**Build:** `npm run build` passed; 47 modules, 965.12 kB JS, same chunk-size warning.
+
+**Scope:** no world geometry, roads, intersections, buildings, interiors, pedestrian graph, agents, human LOD, activity traces, camera-stage architecture or acceptance thresholds were changed.
+
+---
+
 ## Evidence index
 
 | Evidence | Location |
@@ -483,6 +511,9 @@ Do **not** start Phase 10A.2 implementation from this report alone. The recommen
 | Headed performance sample | `qa/audit-20261020/perf-live.json` |
 | Eagle marker visibility A/B | `qa/audit-20261020/visibility.json`, `visibility/` |
 | Search Enter defect | `qa/audit-20261020/search-enter-test.json` |
+| Search Enter regression, pre-fix / post-fix | `qa/audit-20261020/search-enter-before.log`, `search-enter-fixed2.log` |
+| Post-fix acceptance | `qa/audit-20261020/acceptance-after-search-fix.log` |
+| Post-fix build | `qa/audit-20261020/build-after-search-fix.log` |
 | Production build | `qa/audit-20261020/build.log` |
 
 ---
@@ -491,9 +522,9 @@ Do **not** start Phase 10A.2 implementation from this report alone. The recommen
 
 | Required section | Result |
 |---|---|
-| **A. Status** | Functioning three-stage experience; current truth **64/65**, not 65/65; Eagle readability unresolved |
+| **A. Status** | Functioning three-stage experience; audit run **64/65**, post-fix run **65/65** but check 51 remains timing-sensitive; Eagle readability unresolved |
 | **B. Evidence** | Architecture, phase verification, exact test commands/results and visual captures above |
-| **C. Defects** | D1 search Enter; D2 Eagle readability; D3 acceptance timing; D4 QA scope drift; D5 stale docs; D6 residual street items; D7 performance headroom |
+| **C. Defects** | D1 search Enter (fixed and regression-tested); D2 Eagle readability; D3 acceptance timing; D4 QA scope drift; D5 stale docs; D6 residual street items; D7 performance headroom |
 | **D. Performance** | Valid render budget: 47.9 k tris Orbit, ~1.1 M tris Eagle/Walk; no valid controlled FPS baseline |
 | **E. Phase status** | Post-10A.1, pre-10A.2; core world complete; human legibility is the unresolved objective |
 | **F. Recommendation** | Evaluate Phase 10A.2 Ground-Level Activity Traces; do not implement yet |

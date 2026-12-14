@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { TOWN, STAGES } from '../config.js';
 import { blockData, surface } from './layout.js';
 import { collisionRegistry } from './collision.js';
@@ -37,11 +38,14 @@ import { settlementById } from '../procedural/settlement.js';
 
 // ---- Palette ----
 const P = {
-  bark:      ['#6b5744', '#7a6450', '#5f4d3c', '#74604b'],
-  leafMid:   ['#76a854', '#82b25e', '#6d9e4e', '#8cb968', '#699748'],
-  leafDark:  ['#54803d', '#5c8943', '#4d7738'],
-  leafPale:  ['#9dc570', '#a8cd7c', '#93bd68'],
-  shrub:     ['#5f8f48', '#6c9a52', '#578843'],
+  bark:      ['#5c4a39', '#6b5744', '#52412f', '#64513d'],
+  // Fresh, natural greens with variation between species — the planting of a
+  // park on a clear afternoon, not a dark muddy canopy. A spread of hue and
+  // value so one tree differs from the next, kept lively rather than acid.
+  leafMid:   ['#6fa44f', '#7aae5b', '#689c49', '#84b766', '#639a46', '#77a64c', '#66a06e', '#86ad52'],
+  leafDark:  ['#4d7f3e', '#588646', '#477539', '#548246', '#4f8352', '#5e863c'],
+  leafPale:  ['#97c268', '#a3cc73', '#8bb95c', '#aed079', '#b3cd6e', '#94c687'],
+  shrub:     ['#5c9047', '#699b50', '#548744', '#6f9e54', '#5f9247'],
   lampPost:  '#7d837f',
   lampHead:  '#b9bfba',
   lampLens:  '#d8d3c4',
@@ -292,12 +296,43 @@ function cyl(bucket, color, rTop, rBot, h, x, y, z, opt) {
   part(g, bucket, color, { ...opt, at: [x, y, z] });
 }
 
-/** One canopy lobe: a faceted blob, squashed and offset. */
+// Cheap 3D value noise for roughening canopy geometry, so a lobe reads as a
+// clump of leaves rather than a smooth ball.
+function h3(x, y, z) {
+  let n = Math.sin(x * 12.9898 + y * 78.233 + z * 37.719) * 43758.5453;
+  return n - Math.floor(n);
+}
+function vnoise3(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const c = (dx, dy, dz) => h3(xi + dx, yi + dy, zi + dz);
+  return lerp(
+    lerp(lerp(c(0,0,0), c(1,0,0), u), lerp(c(0,1,0), c(1,1,0), u), v),
+    lerp(lerp(c(0,0,1), c(1,0,1), u), lerp(c(0,1,1), c(1,1,1), u), v), w);
+}
+
+/** One canopy lobe: a roughened blob with SMOOTH shading, squashed and
+ *  offset, so the crown reads as a soft leafy clump — neither a clean ball
+ *  nor a hard low-poly crystal. Welding the icosahedron's split vertices and
+ *  recomputing normals after displacement is what keeps the shading smooth
+ *  across the bumps instead of faceting every triangle. */
 function lobe(x, y, z, rx, ry, rz, color, detail, shadeSpan) {
-  const g = new THREE.IcosahedronGeometry(1, detail);
+  let g = mergeVertices(new THREE.IcosahedronGeometry(1, Math.max(detail, 2)));
+  const pos = g.attributes.position;
+  const seed = (x * 1.7 + z * 2.3);
+  for (let i = 0; i < pos.count; i++) {
+    const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+    const n1 = vnoise3(vx * 1.9 + seed, vy * 1.9, vz * 1.9 + seed);
+    const n2 = vnoise3(vx * 4.3 + seed, vy * 4.3, vz * 4.3);
+    const k = 1 + (n1 - 0.5) * 0.34 + (n2 - 0.5) * 0.16;
+    pos.setXYZ(i, vx * k, vy * k, vz * k);
+  }
+  g.computeVertexNormals();
   g.scale(rx, ry, rz);
   g.translate(x, y, z);
-  part(g, 'foliage', color, { jitter: 0.07, gradeY: shadeSpan });
+  part(g, 'foliage', color, { jitter: 0.09, gradeY: shadeSpan });
 }
 
 export function plant(species, x, z, scale = 1, seedShift = 0) {
@@ -337,11 +372,11 @@ export function plant(species, x, z, scale = 1, seedShift = 0) {
     const r = (2.9 + rr() * 0.8) * scale;
     cyl('opaque', bark, 0.10 * scale, 0.18 * scale, h * 0.70, x, h * 0.35, z, { jitter: 0.05 });
     const mid = pick(P.leafMid);
-    lobe(x, h * 0.94, z, r, r * 0.32, r * 0.92, mid, 1, [h * 0.5, h * 1.25]);
+    lobe(x, h * 0.94, z, r, r * 0.32, r * 0.92, mid, 2, [h * 0.5, h * 1.25]);
     lobe(x + r * 0.32, h * 1.02, z - r * 0.26, r * 0.6, r * 0.26, r * 0.56,
-         pick(P.leafPale), 1, [h * 0.5, h * 1.3]);
+         pick(P.leafPale), 2, [h * 0.5, h * 1.3]);
     lobe(x - r * 0.36, h * 0.90, z + r * 0.30, r * 0.56, r * 0.24, r * 0.52,
-         pick(P.leafDark), 1, [h * 0.5, h * 1.25]);
+         pick(P.leafDark), 2, [h * 0.5, h * 1.25]);
     trunkCollision(x, z, 0.30, h * 0.70);
     return;
   }
@@ -354,13 +389,19 @@ export function plant(species, x, z, scale = 1, seedShift = 0) {
   cyl('opaque', bark, 0.085 * scale, 0.155 * scale, h * 0.52, x, h * 0.26, z, { jitter: 0.05 });
   const crownY = h * 0.72;
   const span = [h * 0.30, h * 1.06];
-  lobe(x, crownY, z, r, r * 0.82, r * 0.95, pick(P.leafMid), 1, span);
+  lobe(x, crownY, z, r, r * 0.84, r * 0.95, pick(P.leafMid), 2, span);
   lobe(x + r * 0.44, crownY + r * 0.30, z - r * 0.30, r * 0.66, r * 0.56, r * 0.64,
-       pick(P.leafPale), 1, span);
+       pick(P.leafPale), 2, span);
   lobe(x - r * 0.42, crownY + r * 0.10, z + r * 0.38, r * 0.70, r * 0.54, r * 0.68,
-       pick(P.leafDark), 1, span);
-  lobe(x + r * 0.16, crownY - r * 0.34, z + r * 0.18, r * 0.74, r * 0.44, r * 0.72,
-       pick(P.leafMid), 1, span);
+       pick(P.leafDark), 2, span);
+  lobe(x + r * 0.16, crownY - r * 0.34, z + r * 0.18, r * 0.74, r * 0.46, r * 0.72,
+       pick(P.leafMid), 2, span);
+  // Two smaller outrider lobes break the round silhouette into something
+  // leafier at the crown edge.
+  lobe(x - r * 0.52, crownY + r * 0.40, z - r * 0.22, r * 0.42, r * 0.40, r * 0.42,
+       pick(P.leafPale), 2, span);
+  lobe(x + r * 0.30, crownY + r * 0.46, z + r * 0.34, r * 0.40, r * 0.38, r * 0.40,
+       pick(P.leafDark), 2, span);
   trunkCollision(x, z, 0.3, h * 0.52);
 }
 

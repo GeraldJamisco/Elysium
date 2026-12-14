@@ -128,8 +128,8 @@ export const ORBIT = {
   atmoColor: 0x86c6e8,
   atmoStrength: 1.35,
 
-  cloudColor: 0xf2f6f6,
-  cloudOpacity: 0.42,
+  cloudColor: 0xf4f7f8,
+  cloudOpacity: 0.5,
 
   // Veridian Cap's lights, seen from orbit.
   cityLight: 0xffd9a2,
@@ -263,21 +263,27 @@ export const ATMOS = {
   // Shared by the sky shader and the directional light, so the visible sun
   // and the cast shadows always agree.
   sunDir: [0.44, 0.66, 0.61],
-  sunColor: 0xffe8c8,
-  sunIntensity: 2.75,
+  // Neutral daylight, only slightly warm — the key light should read as a
+  // clear afternoon, not a sunset. Warmth belongs to the materials, not a
+  // tint baked into the sun.
+  sunColor: 0xfff4ea,
+  sunIntensity: 2.55,
 
-  // ---- Sky dome ----
+  // ---- Sky dome ---- clean blue with a soft, pale horizon.
   zenith:    0x3f7cba,
   skyMid:    0x8fbcd6,
-  horizon:   0xdcd2bc,
-  hazeColor: 0xcfc9b6,
+  horizon:   0xd8d8cf,
+  hazeColor: 0xccd0cb,
 
   // ---- Bounce ----
-  skyBounce:    0xa8c8e4,   // hemisphere up colour
-  groundBounce: 0x7a7c52,   // hemisphere down colour (green terrain)
-  hemiIntensity: 1.05,
-  ambientColor: 0x9db0c4,
-  ambientIntensity: 0.20,
+  // Up colour is clean sky-blue daylight fill; down colour is a light,
+  // desaturated ground reflection — the old olive was what pushed every
+  // shadow toward muddy green.
+  skyBounce:    0xaacbe6,   // hemisphere up colour (sky)
+  groundBounce: 0x95927e,   // hemisphere down colour (neutral warm-grey ground)
+  hemiIntensity: 1.08,
+  ambientColor: 0xaeb9c6,   // a touch cooler-neutral; lifts shadows cleanly
+  ambientIntensity: 0.24,
 
   // ---- Aerial perspective ----
   // Re-tuned in the Phase 7 visual-sanitation pass.  The old density was
@@ -291,7 +297,7 @@ export const ATMOS = {
   // covering for missing content: under 1% at 100 m, ~8% at 500 m — so
   // the settlement is still never veiled — rising to ~75% at 2000 m,
   // which puts the far regions behind distance without erasing them.
-  fogColor:  0xc4c8b6,
+  fogColor:  0xc8cfcf,
   fogDensity: 0.00058,
   // Phase 9A: aerial perspective at EAGLE only.
   //

@@ -55,6 +55,12 @@ export function setOrbitConfig({ target, minDist, maxDist, enablePan, enableZoom
   o.update();
 }
 
+// The render step is overridable so a post-processing composer can take over
+// the final draw without this module needing to import it (which would be a
+// cycle: postfx imports scene). main.js installs the composer's render here.
+let _renderStep = () => renderer.render(scene, camera);
+export function setRenderStep(fn) { _renderStep = fn; }
+
 export function startLoop(fn) {
-  renderer.setAnimationLoop(() => { fn(); renderer.render(scene, camera); });
+  renderer.setAnimationLoop(() => { fn(); _renderStep(); });
 }

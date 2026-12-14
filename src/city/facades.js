@@ -48,6 +48,23 @@ const ACCENT = {
   landmark:   '#5c7489',   // slate blue
 };
 
+// ---- Shop types (A1) ----
+// Each commercial frontage is one kind of shop. The awning and signboard
+// colour carry its identity, and a lit window display behind the glass makes
+// the street read as a row of shops (Tier-C: seen through glass, not entered).
+// Kept clean and muted — Elysium's register, not a neon strip.
+const SHOPS = {
+  bookstore: { awn: 0x5f7390, sign: 0x3f5170, goods: [0x8a5a3a, 0x6a7a9a, 0x9a7a4a, 0x7a5a6a, 0x4a6a5a] },
+  cafe:      { awn: 0x7f9e6e, sign: 0x4f7a4a, goods: [0xcaa06a, 0x8a5a3a, 0xe0c090, 0x9a6a4a] },
+  grocer:    { awn: 0x9a8a4a, sign: 0x7a6a2a, goods: [0xc0504a, 0x5a9a4a, 0xd0a040, 0x8a5a3a, 0x5a8ac0] },
+  florist:   { awn: 0xb06a8a, sign: 0x8a4a6a, goods: [0xd05070, 0xe0a040, 0xb060a0, 0x60a060, 0xe06a90] },
+  bakery:    { awn: 0xc0885a, sign: 0x9a5a3a, goods: [0xe0c080, 0xcaa060, 0xb07040, 0xd8b070] },
+  studio:    { awn: 0x6f7f8f, sign: 0x4a5a6a, goods: [0x9aa0a8, 0x6a7080, 0xb0b4bc, 0x8a9098] },
+  deli:      { awn: 0xb0674f, sign: 0x8a4a34, goods: [0xd0a060, 0xc05040, 0xe0c080, 0x9a6a4a] },
+};
+export const SHOP_KEYS = Object.keys(SHOPS);
+const INT_WARM = '#caa878';   // warm lit shop interior seen through the glass
+
 // ---- Family definitions ----
 // bay      structural bay width — the rhythm of the whole facade
 // floorH   typical floor-to-floor above the ground storey
@@ -130,8 +147,9 @@ function faceFrame(side, cx, cz, w, d) {
  */
 export function buildBuilding(opts) {
   const {
-    cx, cz, w, d, targetH, family, fronts, entrance, seed, accentOverride, seeThrough,
+    cx, cz, w, d, targetH, family, fronts, entrance, seed, accentOverride, seeThrough, shopType,
   } = opts;
+  const shop = shopType && SHOPS[shopType] ? SHOPS[shopType] : null;
   const F = FAMILY[family];
   const rnd = mulberry(seed);
   const accent = accentOverride || ACCENT[family];
@@ -164,7 +182,7 @@ export function buildBuilding(opts) {
     buildFacade(f, {
       F, wall, accent, floors, front: isFront(side), rnd,
       isEntrance: side === entrance,
-      skinT, skinD, R, seeThrough,
+      skinT, skinD, R, seeThrough, shop,
     });
   }
 
@@ -278,7 +296,7 @@ function buildBalcony(f, u, y, openW, accent) {
 }
 
 function buildGroundStorey(f, ctx, geom) {
-  const { F, wall, accent, front, rnd, skinT, skinD, R, isEntrance, seeThrough } = ctx;
+  const { F, wall, accent, front, rnd, skinT, skinD, R, isEntrance, seeThrough, shop } = ctx;
   const { run, usable, bays, bayW, openW, cornerW } = geom;
   const gh = F.groundH;
   const y0 = GROUND_Y;
@@ -333,14 +351,45 @@ function buildGroundStorey(f, ctx, geom) {
             cornerW, gh, skinD + 0.06, { jitter: 0.02, grade: true });
     }
     const glazH = gh - 1.35;
+    const yMid = y0 + 0.6 + glazH / 2;
     for (let b = 0; b < bays; b++) {
       const u = -usable / 2 + (b + 0.5) * bayW;
       f.box('opaque', wall, u, y0 + gh - 0.36, skinT, openW + F.pierW, 0.72, skinD);
-      const lit = front && rnd() < 0.5;
-      f.box(lit ? 'glow' : 'glass', lit ? C.lampWarm : C.glassPale,
-            u, y0 + 0.6 + glazH / 2, -R + 0.08, openW + F.pierW - 0.30, glazH - 0.12, 0.09,
-            { jitter: 0.08 });
-      f.box('metal', C.bronze, u, y0 + 0.6 + glazH / 2, -R + 0.14, 0.07, glazH - 0.12, 0.07);
+
+      // A1 — a street-facing shop shows an OPEN lit display window (goods in a
+      // recess), so it reads as a shop without being entered (Tier C). The
+      // glass bucket is opaque, so a pane would hide the goods; instead the
+      // recess is open behind the mullion frame.
+      if (front && shop) {
+        const openWp = openW + F.pierW;
+        // A lit interior: a broad warm GLOW panel sits just inside the opening
+        // (not deep in the shaded recess, where it was lost against the bright
+        // daylit facade) so the goods silhouette against a clearly lit shop.
+        f.box('opaque', INT_WARM, u, yMid, -R - 0.34, openWp - 0.32, glazH - 0.12, 0.05, { jitter: 0.05 });
+        f.box('glow', C.lampWarm, u, yMid + 0.05, -R - 0.14, openWp - 0.38, glazH - 0.18, 0.04);
+        // Ceiling light spill at the head of the opening.
+        f.box('glow', C.lampWarm, u, y0 + gh - 1.30, -R - 0.08, openWp - 0.46, 0.18, 0.12);
+        // Display shelf + goods brought forward to the opening, with varied
+        // heights, so the merchandise reads clearly from the street.
+        const gy = y0 + 1.02;
+        f.box('opaque', C.trimShade, u, gy - 0.10, -R - 0.06, openWp - 0.40, 0.07, 0.30);
+        const gn = 3, gw = openWp - 0.62;
+        for (let k = 0; k < gn; k++) {
+          const gu = u - gw / 2 + k * gw / (gn - 1);
+          const gc = shop.goods[(b * 3 + k) % shop.goods.length];
+          const ghh = 0.30 + ((b * 3 + k) % 3) * 0.08;
+          f.box('opaque', gc, gu, gy + ghh / 2, -R - 0.04, 0.22, ghh, 0.18, { jitter: 0.10 });
+        }
+        // Mullion frame across the open window (no pane behind it).
+        f.box('metal', C.bronze, u, yMid, -R + 0.1, 0.07, glazH - 0.12, 0.07);
+        f.box('metal', C.bronze, u, y0 + 0.62, -R + 0.1, openWp - 0.3, 0.08, 0.07);
+      } else {
+        // Non-shop commercial: glazed pane (opaque glass), sometimes lit.
+        const lit = front && rnd() < 0.5;
+        f.box(lit ? 'glow' : 'glass', lit ? C.lampWarm : C.glassPale,
+              u, yMid, -R + 0.08, openW + F.pierW - 0.30, glazH - 0.12, 0.09, { jitter: 0.08 });
+        f.box('metal', C.bronze, u, yMid, -R + 0.14, 0.07, glazH - 0.12, 0.07);
+      }
     }
     for (let b = 1; b < bays; b++) {
       const u = -usable / 2 + b * bayW;
@@ -349,7 +398,16 @@ function buildGroundStorey(f, ctx, geom) {
     // Continuous canopy — the thing that makes a street feel sheltered.
     if (front) {
       f.box('opaque', C.trimLight, 0, y0 + gh - 0.22, 0.86, run - 0.4, 0.20, 1.80);
-      f.box('opaque', accent, 0, y0 + gh - 0.40, 1.70, run - 0.4, 0.16, 0.16, { jitter: 0.03 });
+      const valCol = shop ? shop.awn : accent;
+      // A coloured awning valance hanging from the canopy front.
+      f.box('opaque', valCol, 0, y0 + gh - 0.52, 1.66, run - 0.5, 0.3, 0.1, { jitter: 0.02 });
+      f.box('opaque', accent, 0, y0 + gh - 0.40, 1.70, run - 0.4, 0.12, 0.16, { jitter: 0.03 });
+      // A1 — signboard above the shopfront.
+      if (shop) {
+        f.box('opaque', C.baseDeep, 0, y0 + gh + 0.16, skinT + 0.06, run * 0.56, 0.46, skinD + 0.12);
+        f.box('opaque', shop.sign, 0, y0 + gh + 0.16, skinT + 0.10, run * 0.52, 0.38, skinD + 0.16, { jitter: 0.02 });
+        f.box('glow', C.lampWarm, 0, y0 + gh - 0.07, skinT + 0.10, run * 0.52, 0.05, skinD + 0.18);
+      }
     }
   } else {
     // Residence / landmark: punched openings in a solid heavy base.

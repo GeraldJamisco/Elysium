@@ -1,0 +1,463 @@
+{
+  "views": [
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35
+    }
+  ],
+  "results": [
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "stage": "eagle",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 192,
+      "tris": 1161743,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": false,
+      "aggregateVisible": true,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "stage": "eagle",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 158,
+      "tris": 1099296,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": true,
+      "traceC": false,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "stage": "eagle",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 158,
+      "tris": 1099296,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": true,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "stage": "eagle",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 338,
+      "tris": 1099656,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": false,
+      "aggregateVisible": true,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "stage": "eagle",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 206,
+      "tris": 1164100,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": true,
+      "traceC": false,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "stage": "eagle",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 206,
+      "tris": 1164100,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": true,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "stage": "eagle",
+      "camY": 243.9,
+      "camera": [
+        222.52,
+        243.9,
+        81.23
+      ],
+      "calls": 386,
+      "tris": 1164460,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": false,
+      "aggregateVisible": true,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "stage": "eagle",
+      "camY": 243.9,
+      "camera": [
+        222.52,
+        243.9,
+        81.23
+      ],
+      "calls": 224,
+      "tris": 1305643,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": true,
+      "traceC": false,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "stage": "eagle",
+      "camY": 243.9,
+      "camera": [
+        222.52,
+        243.9,
+        81.23
+      ],
+      "calls": 265,
+      "tris": 1301023,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": true,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "stage": "eagle",
+      "camY": 358.7,
+      "camera": [
+        327.23,
+        358.68,
+        119.45
+      ],
+      "calls": 224,
+      "tris": 1305643,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": false,
+      "aggregateVisible": true,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "stage": "eagle",
+      "camY": 358.7,
+      "camera": [
+        327.23,
+        358.68,
+        119.45
+      ],
+      "calls": 257,
+      "tris": 1326204,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": true,
+      "traceC": false,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "stage": "eagle",
+      "camY": 358.7,
+      "camera": [
+        327.23,
+        358.68,
+        119.45
+      ],
+      "calls": 478,
+      "tris": 1321944,
+      "bPatches": 42,
+      "cPatches": 222,
+      "walkingAgents": 42,
+      "info": {
+        "routeSegments": 195,
+        "destTargets": 27,
+        "walkingWithRoute": 42,
+        "agents": 42
+      },
+      "traceB": false,
+      "traceC": true,
+      "aggregateVisible": false,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      }
+    }
+  ],
+  "consoleErrors": []
+}

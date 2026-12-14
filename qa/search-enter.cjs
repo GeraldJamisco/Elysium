@@ -228,6 +228,18 @@ async function testPlaceEnter(page, key, query) {
   await returnToEagle(page);
 }
 
+async function testGlobalEnterStillDescends(page) {
+  await ensureEagle(page);
+  const before = await state(page);
+  check('Global Enter starts from Eagle outside search', before.stage === 'eagle' && !before.searchOpen,
+    `stage=${before.stage} searchOpen=${before.searchOpen}`);
+  await page.keyboard.press('Enter');
+  await waitFor(async () => (await state(page)).stage === 'walk', 'global Enter -> Walk');
+  const after = await state(page);
+  check('Enter outside search still descends to Walk', after.stage === 'walk', `stage=${after.stage}`);
+  await returnToEagle(page);
+}
+
 (async () => {
   console.log('\n═══════════════════════════════════════════════');
   console.log('  ELYSIUM — SEARCH ENTER-KEY REGRESSION');
@@ -257,6 +269,7 @@ async function testPlaceEnter(page, key, query) {
     await testPlaceEnter(page, 'green', 'green');
     await testPlaceEnter(page, 'lantern', 'lantern');
     await testPlaceEnter(page, 'reach', 'reach');
+    await testGlobalEnterStillDescends(page);
 
     check('No new console errors', errors.length === 0, errors.join(' | '));
   } catch (e) {

@@ -1,0 +1,1308 @@
+{
+  "views": [
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "tx": 0,
+      "tz": 0
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "tx": 0,
+      "tz": 0
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "tx": 0,
+      "tz": 0
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "tx": 0,
+      "tz": 0
+    }
+  ],
+  "targets": [
+    {
+      "tag": "hall",
+      "x": -36,
+      "z": -8,
+      "why": "Community Hall forecourt"
+    },
+    {
+      "tag": "residential",
+      "x": 19,
+      "z": -58,
+      "why": "residential block south"
+    },
+    {
+      "tag": "edge",
+      "x": 64,
+      "z": 64,
+      "why": "settlement edge"
+    }
+  ],
+  "results": [
+    {
+      "cap": "eagle-140",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 140,
+      "calls": 117,
+      "tris": 1103916,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-140-C",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 140,
+      "calls": 335,
+      "tris": 1099650,
+      "aggMarkerVisible": false,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-220",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 157.8,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 220,
+      "calls": 165,
+      "tris": 1168720,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-220-C",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 157.8,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 220,
+      "calls": 383,
+      "tris": 1164454,
+      "aggMarkerVisible": false,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-340",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 340,
+      "calls": 224,
+      "tris": 1305643,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-340-C",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 340,
+      "calls": 441,
+      "tris": 1301375,
+      "aggMarkerVisible": false,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-500",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 358.7,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 500,
+      "calls": 257,
+      "tris": 1326204,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-500-C",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 358.7,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 500,
+      "calls": 472,
+      "tris": 1321932,
+      "aggMarkerVisible": false,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-140-hall",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 140,
+      "calls": 126,
+      "tris": 1181306,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-340-hall",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 340,
+      "calls": 223,
+      "tris": 1271836,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-140-residential",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 140,
+      "calls": 125,
+      "tris": 1182052,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-340-residential",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 340,
+      "calls": 227,
+      "tris": 1312647,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-140-edge",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 140,
+      "calls": 124,
+      "tris": 1214112,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-340-edge",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 340,
+      "calls": 231,
+      "tris": 1319723,
+      "aggMarkerVisible": true,
+      "ribbons": 0,
+      "destPatches": 0,
+      "acc": null
+    },
+    {
+      "cap": "eagle-140-DS",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 140,
+      "calls": 328,
+      "tris": 1176951,
+      "aggMarkerVisible": false,
+      "ribbons": 194,
+      "destPatches": 11,
+      "acc": {
+        "msSinceStart": 61.3,
+        "ticks": 240,
+        "skipsNoChange": 8583,
+        "routeReassigns": 12,
+        "short": {
+          "ageSec": 61.3,
+          "segCount": 194,
+          "destCount": 20,
+          "traversals": 646,
+          "arrivals": 26,
+          "sumSegStrength": 160.82
+        },
+        "long": {
+          "ageSec": 61.3,
+          "segCount": 194,
+          "destCount": 20,
+          "traversals": 646,
+          "arrivals": 26,
+          "sumSegStrength": 448.48
+        },
+        "agents": 42,
+        "walking": 28,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-220-DS",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 157.8,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 220,
+      "calls": 376,
+      "tris": 1244222,
+      "aggMarkerVisible": false,
+      "ribbons": 194,
+      "destPatches": 13,
+      "acc": {
+        "msSinceStart": 62.8,
+        "ticks": 246,
+        "skipsNoChange": 8737,
+        "routeReassigns": 12,
+        "short": {
+          "ageSec": 62.8,
+          "segCount": 195,
+          "destCount": 20,
+          "traversals": 658,
+          "arrivals": 27,
+          "sumSegStrength": 156.79
+        },
+        "long": {
+          "ageSec": 62.8,
+          "segCount": 195,
+          "destCount": 20,
+          "traversals": 658,
+          "arrivals": 27,
+          "sumSegStrength": 451.39
+        },
+        "agents": 42,
+        "walking": 27,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-DS",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 340,
+      "calls": 434,
+      "tris": 1308373,
+      "aggMarkerVisible": false,
+      "ribbons": 195,
+      "destPatches": 13,
+      "acc": {
+        "msSinceStart": 64,
+        "ticks": 251,
+        "skipsNoChange": 8860,
+        "routeReassigns": 13,
+        "short": {
+          "ageSec": 64,
+          "segCount": 197,
+          "destCount": 22,
+          "traversals": 665,
+          "arrivals": 31,
+          "sumSegStrength": 151.24
+        },
+        "long": {
+          "ageSec": 64,
+          "segCount": 197,
+          "destCount": 22,
+          "traversals": 665,
+          "arrivals": 31,
+          "sumSegStrength": 451.03
+        },
+        "agents": 42,
+        "walking": 24,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-500-DS",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 358.7,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 500,
+      "calls": 469,
+      "tris": 1322752,
+      "aggMarkerVisible": false,
+      "ribbons": 197,
+      "destPatches": 15,
+      "acc": {
+        "msSinceStart": 65.3,
+        "ticks": 256,
+        "skipsNoChange": 8974,
+        "routeReassigns": 13,
+        "short": {
+          "ageSec": 65.3,
+          "segCount": 198,
+          "destCount": 24,
+          "traversals": 670,
+          "arrivals": 33,
+          "sumSegStrength": 144.06
+        },
+        "long": {
+          "ageSec": 65.3,
+          "segCount": 198,
+          "destCount": 24,
+          "traversals": 670,
+          "arrivals": 33,
+          "sumSegStrength": 448.57
+        },
+        "agents": 42,
+        "walking": 21,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-hall-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 140,
+      "calls": 331,
+      "tris": 1177014,
+      "aggMarkerVisible": false,
+      "ribbons": 198,
+      "destPatches": 17,
+      "acc": {
+        "msSinceStart": 66.8,
+        "ticks": 262,
+        "skipsNoChange": 9096,
+        "routeReassigns": 13,
+        "short": {
+          "ageSec": 66.8,
+          "segCount": 200,
+          "destCount": 25,
+          "traversals": 675,
+          "arrivals": 34,
+          "sumSegStrength": 135.02
+        },
+        "long": {
+          "ageSec": 66.8,
+          "segCount": 200,
+          "destCount": 25,
+          "traversals": 675,
+          "arrivals": 34,
+          "sumSegStrength": 444.61
+        },
+        "agents": 42,
+        "walking": 21,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-hall-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 340,
+      "calls": 440,
+      "tris": 1268394,
+      "aggMarkerVisible": false,
+      "ribbons": 200,
+      "destPatches": 17,
+      "acc": {
+        "msSinceStart": 67.8,
+        "ticks": 266,
+        "skipsNoChange": 9171,
+        "routeReassigns": 13,
+        "short": {
+          "ageSec": 67.8,
+          "segCount": 201,
+          "destCount": 27,
+          "traversals": 683,
+          "arrivals": 37,
+          "sumSegStrength": 134.1
+        },
+        "long": {
+          "ageSec": 67.8,
+          "segCount": 201,
+          "destCount": 27,
+          "traversals": 683,
+          "arrivals": 37,
+          "sumSegStrength": 446.67
+        },
+        "agents": 42,
+        "walking": 18,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-residential-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 140,
+      "calls": 344,
+      "tris": 1177788,
+      "aggMarkerVisible": false,
+      "ribbons": 201,
+      "destPatches": 19,
+      "acc": {
+        "msSinceStart": 69.3,
+        "ticks": 272,
+        "skipsNoChange": 9277,
+        "routeReassigns": 14,
+        "short": {
+          "ageSec": 69.3,
+          "segCount": 201,
+          "destCount": 27,
+          "traversals": 687,
+          "arrivals": 37,
+          "sumSegStrength": 125.09
+        },
+        "long": {
+          "ageSec": 69.3,
+          "segCount": 201,
+          "destCount": 27,
+          "traversals": 687,
+          "arrivals": 37,
+          "sumSegStrength": 441.74
+        },
+        "agents": 42,
+        "walking": 19,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-residential-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 340,
+      "calls": 445,
+      "tris": 1308381,
+      "aggMarkerVisible": false,
+      "ribbons": 201,
+      "destPatches": 18,
+      "acc": {
+        "msSinceStart": 70.8,
+        "ticks": 278,
+        "skipsNoChange": 9387,
+        "routeReassigns": 17,
+        "short": {
+          "ageSec": 70.8,
+          "segCount": 201,
+          "destCount": 28,
+          "traversals": 692,
+          "arrivals": 39,
+          "sumSegStrength": 118.06
+        },
+        "long": {
+          "ageSec": 70.8,
+          "segCount": 201,
+          "destCount": 28,
+          "traversals": 692,
+          "arrivals": 39,
+          "sumSegStrength": 438.01
+        },
+        "agents": 42,
+        "walking": 20,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-edge-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 140,
+      "calls": 342,
+      "tris": 1209846,
+      "aggMarkerVisible": false,
+      "ribbons": 201,
+      "destPatches": 18,
+      "acc": {
+        "msSinceStart": 72,
+        "ticks": 283,
+        "skipsNoChange": 9485,
+        "routeReassigns": 19,
+        "short": {
+          "ageSec": 72,
+          "segCount": 202,
+          "destCount": 28,
+          "traversals": 696,
+          "arrivals": 39,
+          "sumSegStrength": 112.06
+        },
+        "long": {
+          "ageSec": 72,
+          "segCount": 202,
+          "destCount": 28,
+          "traversals": 696,
+          "arrivals": 39,
+          "sumSegStrength": 434.47
+        },
+        "agents": 42,
+        "walking": 22,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-edge-DS",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 340,
+      "calls": 449,
+      "tris": 1315457,
+      "aggMarkerVisible": false,
+      "ribbons": 202,
+      "destPatches": 17,
+      "acc": {
+        "msSinceStart": 73.3,
+        "ticks": 288,
+        "skipsNoChange": 9588,
+        "routeReassigns": 19,
+        "short": {
+          "ageSec": 73.3,
+          "segCount": 202,
+          "destCount": 28,
+          "traversals": 703,
+          "arrivals": 39,
+          "sumSegStrength": 110.17
+        },
+        "long": {
+          "ageSec": 73.3,
+          "segCount": 202,
+          "destCount": 28,
+          "traversals": 703,
+          "arrivals": 39,
+          "sumSegStrength": 434.46
+        },
+        "agents": 42,
+        "walking": 22,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-DL",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 140,
+      "calls": 612,
+      "tris": 1177519,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 38,
+      "acc": {
+        "msSinceStart": 171.3,
+        "ticks": 680,
+        "skipsNoChange": 20662,
+        "routeReassigns": 113,
+        "short": {
+          "ageSec": 171.3,
+          "segCount": 200,
+          "destCount": 37,
+          "traversals": 1764,
+          "arrivals": 124,
+          "sumSegStrength": 166.19
+        },
+        "long": {
+          "ageSec": 171.3,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1764,
+          "arrivals": 124,
+          "sumSegStrength": 691.21
+        },
+        "agents": 42,
+        "walking": 31,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-CWARM",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 140,
+      "calls": 502,
+      "tris": 1177299,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 38,
+      "acc": {
+        "msSinceStart": 172.3,
+        "ticks": 684,
+        "skipsNoChange": 20778,
+        "routeReassigns": 113,
+        "short": {
+          "ageSec": 172.3,
+          "segCount": 201,
+          "destCount": 37,
+          "traversals": 1771,
+          "arrivals": 125,
+          "sumSegStrength": 162.12
+        },
+        "long": {
+          "ageSec": 172.3,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1771,
+          "arrivals": 125,
+          "sumSegStrength": 688.95
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-220-DL",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 157.8,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 220,
+      "calls": 658,
+      "tris": 1244786,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 38,
+      "acc": {
+        "msSinceStart": 173.5,
+        "ticks": 689,
+        "skipsNoChange": 20919,
+        "routeReassigns": 113,
+        "short": {
+          "ageSec": 173.5,
+          "segCount": 200,
+          "destCount": 37,
+          "traversals": 1780,
+          "arrivals": 125,
+          "sumSegStrength": 157.83
+        },
+        "long": {
+          "ageSec": 173.5,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1780,
+          "arrivals": 125,
+          "sumSegStrength": 685.49
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-220-CWARM",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 157.8,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 220,
+      "calls": 545,
+      "tris": 1244560,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 38,
+      "acc": {
+        "msSinceStart": 174.5,
+        "ticks": 693,
+        "skipsNoChange": 21028,
+        "routeReassigns": 113,
+        "short": {
+          "ageSec": 174.5,
+          "segCount": 201,
+          "destCount": 37,
+          "traversals": 1791,
+          "arrivals": 125,
+          "sumSegStrength": 158.27
+        },
+        "long": {
+          "ageSec": 174.5,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1791,
+          "arrivals": 125,
+          "sumSegStrength": 684.52
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-DL",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 340,
+      "calls": 713,
+      "tris": 1308931,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 175.5,
+        "ticks": 697,
+        "skipsNoChange": 21145,
+        "routeReassigns": 114,
+        "short": {
+          "ageSec": 175.5,
+          "segCount": 200,
+          "destCount": 37,
+          "traversals": 1795,
+          "arrivals": 126,
+          "sumSegStrength": 151.93
+        },
+        "long": {
+          "ageSec": 175.5,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1795,
+          "arrivals": 126,
+          "sumSegStrength": 679.47
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-CWARM",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 340,
+      "calls": 598,
+      "tris": 1308701,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 176.5,
+        "ticks": 701,
+        "skipsNoChange": 21260,
+        "routeReassigns": 114,
+        "short": {
+          "ageSec": 176.5,
+          "segCount": 199,
+          "destCount": 37,
+          "traversals": 1800,
+          "arrivals": 126,
+          "sumSegStrength": 146.86
+        },
+        "long": {
+          "ageSec": 176.5,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1800,
+          "arrivals": 126,
+          "sumSegStrength": 675.34
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-500-DL",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 358.7,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 500,
+      "calls": 745,
+      "tris": 1323304,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 37,
+      "acc": {
+        "msSinceStart": 177.5,
+        "ticks": 705,
+        "skipsNoChange": 21370,
+        "routeReassigns": 114,
+        "short": {
+          "ageSec": 177.5,
+          "segCount": 199,
+          "destCount": 37,
+          "traversals": 1810,
+          "arrivals": 126,
+          "sumSegStrength": 147.07
+        },
+        "long": {
+          "ageSec": 177.5,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1810,
+          "arrivals": 126,
+          "sumSegStrength": 674.64
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-500-CWARM",
+      "extra": false,
+      "stage": "eagle",
+      "camY": 358.7,
+      "target": [
+        0,
+        0
+      ],
+      "dist": 500,
+      "calls": 626,
+      "tris": 1323066,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 37,
+      "acc": {
+        "msSinceStart": 178.6,
+        "ticks": 709,
+        "skipsNoChange": 21482,
+        "routeReassigns": 114,
+        "short": {
+          "ageSec": 178.6,
+          "segCount": 194,
+          "destCount": 37,
+          "traversals": 1818,
+          "arrivals": 126,
+          "sumSegStrength": 144.89
+        },
+        "long": {
+          "ageSec": 178.6,
+          "segCount": 232,
+          "destCount": 42,
+          "traversals": 1818,
+          "arrivals": 126,
+          "sumSegStrength": 670.65
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-hall-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 140,
+      "calls": 594,
+      "tris": 1177540,
+      "aggMarkerVisible": false,
+      "ribbons": 232,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 179.8,
+        "ticks": 714,
+        "skipsNoChange": 21630,
+        "routeReassigns": 116,
+        "short": {
+          "ageSec": 179.8,
+          "segCount": 192,
+          "destCount": 37,
+          "traversals": 1823,
+          "arrivals": 127,
+          "sumSegStrength": 138.12
+        },
+        "long": {
+          "ageSec": 179.8,
+          "segCount": 233,
+          "destCount": 42,
+          "traversals": 1823,
+          "arrivals": 127,
+          "sumSegStrength": 664.6
+        },
+        "agents": 42,
+        "walking": 31,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-hall-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        -36,
+        -8
+      ],
+      "dist": 340,
+      "calls": 711,
+      "tris": 1268936,
+      "aggMarkerVisible": false,
+      "ribbons": 233,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 180.5,
+        "ticks": 717,
+        "skipsNoChange": 21718,
+        "routeReassigns": 116,
+        "short": {
+          "ageSec": 180.5,
+          "segCount": 191,
+          "destCount": 36,
+          "traversals": 1828,
+          "arrivals": 127,
+          "sumSegStrength": 136.5
+        },
+        "long": {
+          "ageSec": 180.5,
+          "segCount": 233,
+          "destCount": 42,
+          "traversals": 1828,
+          "arrivals": 127,
+          "sumSegStrength": 663.19
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-residential-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 140,
+      "calls": 612,
+      "tris": 1178324,
+      "aggMarkerVisible": false,
+      "ribbons": 233,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 181.5,
+        "ticks": 721,
+        "skipsNoChange": 21831,
+        "routeReassigns": 116,
+        "short": {
+          "ageSec": 181.5,
+          "segCount": 190,
+          "destCount": 37,
+          "traversals": 1836,
+          "arrivals": 128,
+          "sumSegStrength": 135.4
+        },
+        "long": {
+          "ageSec": 181.5,
+          "segCount": 234,
+          "destCount": 42,
+          "traversals": 1836,
+          "arrivals": 128,
+          "sumSegStrength": 661.03
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-residential-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        19,
+        -58
+      ],
+      "dist": 340,
+      "calls": 715,
+      "tris": 1308921,
+      "aggMarkerVisible": false,
+      "ribbons": 234,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 182.5,
+        "ticks": 725,
+        "skipsNoChange": 21940,
+        "routeReassigns": 116,
+        "short": {
+          "ageSec": 182.5,
+          "segCount": 192,
+          "destCount": 37,
+          "traversals": 1847,
+          "arrivals": 128,
+          "sumSegStrength": 137.26
+        },
+        "long": {
+          "ageSec": 182.5,
+          "segCount": 234,
+          "destCount": 42,
+          "traversals": 1847,
+          "arrivals": 128,
+          "sumSegStrength": 661.07
+        },
+        "agents": 42,
+        "walking": 31,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-140-edge-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 100.4,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 140,
+      "calls": 612,
+      "tris": 1210386,
+      "aggMarkerVisible": false,
+      "ribbons": 234,
+      "destPatches": 36,
+      "acc": {
+        "msSinceStart": 183.8,
+        "ticks": 730,
+        "skipsNoChange": 22086,
+        "routeReassigns": 117,
+        "short": {
+          "ageSec": 183.8,
+          "segCount": 190,
+          "destCount": 37,
+          "traversals": 1853,
+          "arrivals": 129,
+          "sumSegStrength": 131.9
+        },
+        "long": {
+          "ageSec": 183.8,
+          "segCount": 234,
+          "destCount": 42,
+          "traversals": 1853,
+          "arrivals": 129,
+          "sumSegStrength": 655.1
+        },
+        "agents": 42,
+        "walking": 30,
+        "failures": null
+      }
+    },
+    {
+      "cap": "eagle-340-edge-DL",
+      "extra": true,
+      "stage": "eagle",
+      "camY": 243.9,
+      "target": [
+        64,
+        64
+      ],
+      "dist": 340,
+      "calls": 720,
+      "tris": 1315999,
+      "aggMarkerVisible": false,
+      "ribbons": 234,
+      "destPatches": 37,
+      "acc": {
+        "msSinceStart": 184.5,
+        "ticks": 733,
+        "skipsNoChange": 22172,
+        "routeReassigns": 117,
+        "short": {
+          "ageSec": 184.5,
+          "segCount": 190,
+          "destCount": 37,
+          "traversals": 1857,
+          "arrivals": 129,
+          "sumSegStrength": 129.19
+        },
+        "long": {
+          "ageSec": 184.5,
+          "segCount": 234,
+          "destCount": 42,
+          "traversals": 1857,
+          "arrivals": 129,
+          "sumSegStrength": 651.26
+        },
+        "agents": 42,
+        "walking": 31,
+        "failures": null
+      }
+    }
+  ],
+  "accLog": [
+    {
+      "msSinceStart": 184.8,
+      "ticks": 734,
+      "skipsNoChange": 22200,
+      "routeReassigns": 118,
+      "short": {
+        "ageSec": 184.8,
+        "segCount": 190,
+        "destCount": 37,
+        "traversals": 1859,
+        "arrivals": 129,
+        "sumSegStrength": 129.04
+      },
+      "long": {
+        "ageSec": 184.8,
+        "segCount": 234,
+        "destCount": 42,
+        "traversals": 1859,
+        "arrivals": 129,
+        "sumSegStrength": 650.15
+      },
+      "agents": 42,
+      "walking": 31,
+      "failures": null
+    }
+  ],
+  "consoleErrors": []
+}

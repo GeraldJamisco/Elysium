@@ -41,6 +41,7 @@ export function buildGlobe() {
     uniforms: {
       uAlbedo:   { value: maps.albedo },
       uData:     { value: maps.data },
+      uNormal:   { value: maps.normal },
       uSunDir:   { value: SUN_DIR.clone() },
       uSunColor: { value: new THREE.Color(ORBIT.sunColor) },
       uAmbient:  { value: new THREE.Color(ORBIT.nightAmbient) },
@@ -52,10 +53,12 @@ export function buildGlobe() {
       varying vec2 vUv;
       varying vec3 vN;
       varying vec3 vView;
+      varying vec3 vWorldPos;
       void main() {
         vUv = uv;
         vN = normalize(mat3(modelMatrix) * normal);
         vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
         vView = normalize(cameraPosition - wp.xyz);
         gl_Position = projectionMatrix * viewMatrix * wp;
       }
@@ -63,6 +66,7 @@ export function buildGlobe() {
     fragmentShader: `
       uniform sampler2D uAlbedo;
       uniform sampler2D uData;
+      uniform sampler2D uNormal;
       uniform vec3 uSunDir;
       uniform vec3 uSunColor;
       uniform vec3 uAmbient;
@@ -72,6 +76,7 @@ export function buildGlobe() {
       varying vec2 vUv;
       varying vec3 vN;
       varying vec3 vView;
+      varying vec3 vWorldPos;
 
       void main() {
         vec3 albedo = texture2D(uAlbedo, vUv).rgb;
@@ -82,7 +87,20 @@ export function buildGlobe() {
 
         vec3 N = normalize(vN);
         vec3 V = normalize(vView);
-        float ndl = dot(N, uSunDir);
+
+        // Relief: perturb the surface normal by the land normal map on LAND
+        // only, so ranges catch the sun. Water keeps the smooth geometric
+        // normal, which the ocean glint below depends on. TBN is built from
+        // screen-space derivatives of world position and UV.
+        vec3 q0 = dFdx(vWorldPos), q1 = dFdy(vWorldPos);
+        vec2 s0 = dFdx(vUv), s1 = dFdy(vUv);
+        vec3 T = normalize(q0 * s1.y - q1 * s0.y);
+        vec3 B = normalize(cross(N, T));
+        vec3 nTex = texture2D(uNormal, vUv).xyz * 2.0 - 1.0;
+        vec3 Nrelief = normalize(mat3(T, B, N) * nTex);
+        vec3 Nl = normalize(mix(Nrelief, N, water));
+
+        float ndl = dot(Nl, uSunDir);
 
         // Day mask with a wide soft terminator. A planet's shadow edge is
         // blurred by its own atmosphere over hundreds of kilometres; a hard
@@ -426,15 +444,21 @@ function makeCloudTex() {
 
   for (let y = 0; y < h; y++) {
     const lat = 90 - (y + 0.5) / h * 180;
-    // Three broad bands: equatorial convergence and two mid-latitude belts.
+    // Weather belts: equatorial convergence and two mid-latitude storm belts,
+    // with modest base coverage. Moderate, broken systems — enough to read as
+    // weather and add depth, never a lid that hides the geography.
     const band =
-      Math.exp(-Math.pow(lat / 13, 2)) * 0.75 +
-      Math.exp(-Math.pow((Math.abs(lat) - 46) / 15, 2)) * 0.8 +
-      0.18;
+      Math.exp(-Math.pow(lat / 14, 2)) * 0.70 +
+      Math.exp(-Math.pow((Math.abs(lat) - 48) / 16, 2)) * 0.72 +
+      0.16;
     for (let x = 0; x < w; x++) {
-      // Stretched horizontally so clouds shear into streaks.
-      const n = fb(x * 0.016, y * 0.055, 4);
-      let v = (n - 0.46) * 3.4 * band;
+      // Longitude-tileable sampling: blend the noise with its copy shifted by a
+      // full width, weighted by x, so the texture wraps with no seam at the
+      // date line as the planet turns.
+      const wx = x / w;
+      const tfb = (sx, sy, oct) => fb(x * sx, y * sy, oct) * (1 - wx) + fb((x - w) * sx, y * sy, oct) * wx;
+      const n = tfb(0.016, 0.055, 4) * 0.72 + tfb(0.045, 0.11, 3) * 0.28;
+      let v = (n - 0.48) * 3.5 * band;
       v = Math.max(0, Math.min(1, v));
       v = v * v * (3 - 2 * v);
       const i = (y * w + x) * 4;

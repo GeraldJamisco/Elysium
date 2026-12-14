@@ -1,0 +1,347 @@
+{
+  "views": [
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35
+    }
+  ],
+  "results": [
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": false
+    },
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-140",
+      "dist": 140,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "camY": 100.4,
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": true,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 47,
+      "tris": 43208,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": false
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-220",
+      "dist": 220,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "camY": 157.8,
+      "camera": [
+        143.98,
+        157.82,
+        52.56
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": true,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "camY": 229.6,
+      "camera": [
+        209.43,
+        229.55,
+        76.45
+      ],
+      "calls": 47,
+      "tris": 43208,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": false
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "camY": 229.6,
+      "camera": [
+        209.43,
+        229.55,
+        76.45
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-340",
+      "dist": 340,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "camY": 229.6,
+      "camera": [
+        209.43,
+        229.55,
+        76.45
+      ],
+      "calls": 52,
+      "tris": 47920,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": true,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "C",
+      "camY": 358.7,
+      "camera": [
+        327.23,
+        358.68,
+        119.45
+      ],
+      "calls": 52,
+      "tris": 47920,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": false
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "A",
+      "camY": 229.6,
+      "camera": [
+        209.43,
+        229.55,
+        76.45
+      ],
+      "calls": 48,
+      "tris": 47912,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": false,
+      "peopleVisible": true
+    },
+    {
+      "name": "eagle-500",
+      "dist": 500,
+      "pitch": 0.8,
+      "yaw": 0.35,
+      "variant": "B",
+      "camY": 229.6,
+      "camera": [
+        209.43,
+        229.55,
+        76.45
+      ],
+      "calls": 52,
+      "tris": 47920,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "traceGroup": true,
+      "peopleVisible": true
+    }
+  ],
+  "consoleErrors": [],
+  "baselineCost": {
+    "calls": 52,
+    "tris": 47920
+  }
+}

@@ -67,7 +67,9 @@ export const ws = {
   dir: new THREE.Vector3(),
   lockRequested: false,
   dragLook: false,
-  interiorId: null,       // null = exterior; 'lounge' = inside a building
+  interiorId: null,       // null = exterior; else the id of the room you are in
+  floor: 0,               // A3: which storey of a multi-floor interior (0 = ground)
+  floorY: 0,              // A3: world-Y offset of that storey's floor
 };
 
 // ---- HUD ----
@@ -345,6 +347,7 @@ export function exitWalk() {
   if (ws.interiorId) {
     _exitInterior();
     ws.interiorId = null;
+    ws.floor = 0; ws.floorY = 0;
     hideHint();
   }
   ws.active = false;
@@ -436,8 +439,11 @@ export function updateCams(dt) {
     const rawDx = (fwd.x * ws.vel.z + rgt.x * ws.vel.x) * dt;
     const rawDz = (fwd.z * ws.vel.z + rgt.z * ws.vel.x) * dt;
     if (rawDx !== 0 || rawDz !== 0) {
+      // Inside, only interior bodies block — and for a multi-floor building,
+      // only those on the storey the player is currently standing on. Bodies
+      // with no `floor` (single-storey rooms) are implicitly ground level.
       const bodyFilter = ws.interiorId
-        ? b => b.type === 'interior'
+        ? b => b.type === 'interior' && (b.floor == null || b.floor === ws.floor)
         : b => b.type !== 'interior';
       const res = collisionRegistry.preventTunneling(
         camera.position.x, camera.position.z,
@@ -448,7 +454,9 @@ export function updateCams(dt) {
       camera.position.x = res.x;
       camera.position.z = res.z;
     }
-    camera.position.y = STAGES.walk.height;
+    // Eye height is pinned per storey: ground floor at the base height, upper
+    // floors lifted by the floor's world-Y.
+    camera.position.y = STAGES.walk.height + ws.floorY;
     return;
   }
 

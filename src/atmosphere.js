@@ -48,6 +48,17 @@ export function buildAtmosphere() {
       uniform vec3 uZenith; uniform vec3 uMid; uniform vec3 uHorizon;
       uniform vec3 uSun; uniform vec3 uSunDir; uniform vec3 uHaze;
       varying vec3 vW;
+
+      // ---- Soft cloud layer ----
+      // Sparse, slow, warm-topped cumulus projected onto the dome. Kept gentle
+      // and banded to the mid sky so it reads as a calm afternoon, never busy.
+      float hash12(vec2 p){ vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+        p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      float vn2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+        float a=hash12(i), b=hash12(i+vec2(1,0)), c=hash12(i+vec2(0,1)), d=hash12(i+vec2(1,1));
+        return mix(mix(a,b,f.x), mix(c,d,f.x), f.y); }
+      float fbmC(vec2 p){ float v=0.0, a=0.52; for(int i=0;i<5;i++){ v+=a*vn2(p); p=p*2.03+1.3; a*=0.5; } return v; }
+
       void main(){
         vec3 d = normalize(vW);
         float h = d.y;
@@ -58,11 +69,30 @@ export function buildAtmosphere() {
         vec3 c = mix(uHorizon, uMid, tLow);
         c = mix(c, uZenith, tHigh);
 
-        // Sun disc + forward-scatter halo.
+        // Clouds, before the sun so the disc still burns through them.
+        if (h > 0.015) {
+          vec2 cuv = d.xz / (h + 0.22) * 0.5;
+          float f = fbmC(cuv * 1.5);
+          // Billowed coverage reads as soft cumulus rather than a grey wash.
+          float cover = smoothstep(0.40, 0.66, f);
+          cover = cover * cover * (3.0 - 2.0 * cover);
+          // sit the band across most of the sky; thin only at the hard horizon
+          // and the very top.
+          float band = smoothstep(0.02, 0.16, h) * (1.0 - smoothstep(0.82, 1.1, h));
+          cover *= band;
+          // Soft daylight clouds — bright but not blown out, so the sky keeps
+          // its blue instead of washing to white around the sun.
+          float lit = 0.5 + 0.5 * dot(normalize(d + uSunDir * 0.4), uSunDir);
+          vec3 cloudCol = mix(vec3(0.80, 0.83, 0.88), uSun * 0.98, lit * 0.4);
+          c = mix(c, cloudCol, clamp(cover, 0.0, 1.0) * 0.80);
+        }
+
+        // Sun disc + forward-scatter halo — tight disc kept, the broad glare
+        // pulled back so it stops bleaching the sky near the sun.
         float sd = max(0.0, dot(d, uSunDir));
-        c += uSun * pow(sd, 900.0) * 6.0;
-        c += uSun * pow(sd, 22.0) * 0.22;
-        c += uSun * pow(sd, 3.0) * 0.07;
+        c += uSun * pow(sd, 1100.0) * 5.0;
+        c += uSun * pow(sd, 30.0) * 0.13;
+        c += uSun * pow(sd, 4.0) * 0.035;
 
         // Warm haze thickening toward the horizon line, kept thin enough
         // that the ridge silhouettes stay readable against it.
