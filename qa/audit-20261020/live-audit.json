@@ -1,0 +1,1618 @@
+{
+  "console": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    },
+    {
+      "type": "warn",
+      "text": "THREE.WebGLProgram: Program Info Log: (210,81-129): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,37-61): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,82-106): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision"
+    }
+  ],
+  "views": [
+    {
+      "stage": "orbit",
+      "camera": [
+        84,
+        72,
+        80
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 78,
+        "pitch": 0.55,
+        "yaw": 0.35
+      },
+      "calls": 48,
+      "tris": 47912,
+      "meshes": 288,
+      "visibleMeshes": 287,
+      "bodies": 1399,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 795,
+        "proc-building": 180,
+        "roundabout-island": 2
+      },
+      "people": {
+        "population": 42,
+        "active": 0,
+        "drawn": 0,
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 177,
+      "name": "orbit"
+    },
+    {
+      "stage": "eagle",
+      "camera": [
+        36.75,
+        297.44,
+        13.42
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 300,
+        "pitch": 1.44,
+        "yaw": 0.35
+      },
+      "calls": 69,
+      "tris": 1118311,
+      "meshes": 647,
+      "visibleMeshes": 647,
+      "bodies": 1837,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1143,
+        "proc-building": 270,
+        "roundabout-island": 2
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 12,
+        "clusters": 12,
+        "mode": "aggregate",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 449,
+      "name": "eagle-300"
+    },
+    {
+      "stage": "eagle",
+      "camera": [
+        91.66,
+        187.46,
+        69.68
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 220,
+        "pitch": 1.02,
+        "yaw": 0.65
+      },
+      "calls": 80,
+      "tris": 1113986,
+      "meshes": 696,
+      "visibleMeshes": 696,
+      "bodies": 1837,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1143,
+        "proc-building": 270,
+        "roundabout-island": 2
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 12,
+        "clusters": 12,
+        "mode": "aggregate",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 491,
+      "name": "eagle-220"
+    },
+    {
+      "stage": "eagle",
+      "camera": [
+        91.63,
+        100.43,
+        33.45
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 140,
+        "pitch": 0.8,
+        "yaw": 0.35
+      },
+      "calls": 118,
+      "tris": 1109576,
+      "meshes": 696,
+      "visibleMeshes": 696,
+      "bodies": 1837,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1143,
+        "proc-building": 270,
+        "roundabout-island": 2
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 12,
+        "clusters": 12,
+        "mode": "aggregate",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 491,
+      "name": "eagle-140"
+    },
+    {
+      "stage": "eagle",
+      "camera": [
+        204.22,
+        445.6,
+        98.65
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 500,
+        "pitch": 1.1,
+        "yaw": 0.45
+      },
+      "calls": 134,
+      "tris": 1210303,
+      "meshes": 695,
+      "visibleMeshes": 695,
+      "bodies": 2214,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1450,
+        "proc-building": 333,
+        "roundabout-island": 2,
+        "signal": 7
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 13,
+        "clusters": 13,
+        "mode": "aggregate",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 488,
+      "name": "eagle-500"
+    },
+    {
+      "stage": "walk",
+      "camera": [
+        -22.25,
+        2.05,
+        -8.55
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 500,
+        "pitch": 1.1,
+        "yaw": 0.45
+      },
+      "calls": 152,
+      "tris": 1078920,
+      "meshes": 548,
+      "visibleMeshes": 548,
+      "bodies": 2214,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1450,
+        "proc-building": 333,
+        "roundabout-island": 2,
+        "signal": 7
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 42,
+        "clusters": 0,
+        "mode": "individual",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 375,
+      "name": "walk-hall"
+    },
+    {
+      "stage": "walk",
+      "camera": [
+        -40.5,
+        2.05,
+        -8.55
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 500,
+        "pitch": 1.1,
+        "yaw": 0.45
+      },
+      "calls": 161,
+      "tris": 1098773,
+      "meshes": 551,
+      "visibleMeshes": 551,
+      "bodies": 2214,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1450,
+        "proc-building": 333,
+        "roundabout-island": 2,
+        "signal": 7
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 42,
+        "clusters": 0,
+        "mode": "individual",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 375,
+      "name": "interior"
+    },
+    {
+      "stage": "walk",
+      "camera": [
+        0,
+        2.05,
+        11.5
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 500,
+        "pitch": 1.1,
+        "yaw": 0.45
+      },
+      "calls": 165,
+      "tris": 1087739,
+      "meshes": 500,
+      "visibleMeshes": 500,
+      "bodies": 2214,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1450,
+        "proc-building": 333,
+        "roundabout-island": 2,
+        "signal": 7
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 42,
+        "clusters": 0,
+        "mode": "individual",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 341,
+      "name": "walk-green"
+    },
+    {
+      "stage": "walk",
+      "camera": [
+        -22,
+        2.05,
+        -30.75
+      ],
+      "eagle": {
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "dist": 500,
+        "pitch": 1.1,
+        "yaw": 0.45
+      },
+      "calls": 166,
+      "tris": 1088203,
+      "meshes": 504,
+      "visibleMeshes": 504,
+      "bodies": 2214,
+      "bodyTypes": {
+        "building": 93,
+        "hedge": 72,
+        "lamp": 96,
+        "tree": 125,
+        "seat": 8,
+        "bench": 4,
+        "basin": 1,
+        "interior": 23,
+        "boundary": 1450,
+        "proc-building": 333,
+        "roundabout-island": 2,
+        "signal": 7
+      },
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 42,
+        "clusters": 0,
+        "mode": "individual",
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        }
+      },
+      "chunks": 342,
+      "name": "walk-spawn"
+    }
+  ],
+  "search": {
+    "eagle": {
+      "open": true,
+      "query": "hall",
+      "results": [
+        "Community Hall The civic building on the park’s west frontage. You can go inside."
+      ],
+      "targetAfter": [
+        0,
+        0,
+        0
+      ]
+    },
+    "walk": {
+      "open": true,
+      "results": [
+        "The Reach Road The avenue out of town, running east into open country."
+      ]
+    }
+  },
+  "walk": {
+    "afterSearch": {
+      "stage": "walk",
+      "pos": [
+        -22.25,
+        2.05,
+        -8.55
+      ],
+      "interior": null
+    },
+    "green": {
+      "pos": [
+        0,
+        2.05,
+        11.5
+      ],
+      "stage": "walk",
+      "people": {
+        "population": 42,
+        "active": 42,
+        "drawn": 42,
+        "routeFailures": 0,
+        "reroutes": 0,
+        "stuck": 0,
+        "byActivity": {
+          "VISITOR": 5,
+          "COMMUTER": 6,
+          "RESIDENT": 14,
+          "CIVIC_USER": 5,
+          "PARK_USER": 6,
+          "SHOPPER": 6
+        },
+        "byState": {
+          "WALKING": 42
+        },
+        "net": {
+          "nodes": 277,
+          "doors": 31,
+          "crossings": 146,
+          "park": 18
+        },
+        "agents": [
+          {
+            "id": "P001",
+            "activity": "VISITOR",
+            "state": "WALKING",
+            "x": 21.69,
+            "z": 29.17,
+            "origin": 258,
+            "dest": 253,
+            "routeLen": 10,
+            "failures": 0
+          },
+          {
+            "id": "P002",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": 10.59,
+            "z": -31.01,
+            "origin": 235,
+            "dest": 229,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P003",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -44.91,
+            "z": -30.96,
+            "origin": 230,
+            "dest": 229,
+            "routeLen": 11,
+            "failures": 0
+          },
+          {
+            "id": "P004",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -23.27,
+            "z": 30.92,
+            "origin": 248,
+            "dest": 257,
+            "routeLen": 20,
+            "failures": 0
+          },
+          {
+            "id": "P005",
+            "activity": "CIVIC_USER",
+            "state": "WALKING",
+            "x": -24.84,
+            "z": 20.73,
+            "origin": 248,
+            "dest": 246,
+            "routeLen": 19,
+            "failures": 0
+          },
+          {
+            "id": "P006",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": -22.86,
+            "z": 20.2,
+            "origin": 242,
+            "dest": 235,
+            "routeLen": 25,
+            "failures": 0
+          },
+          {
+            "id": "P007",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 24.77,
+            "z": -23.76,
+            "origin": 238,
+            "dest": 249,
+            "routeLen": 23,
+            "failures": 0
+          },
+          {
+            "id": "P008",
+            "activity": "VISITOR",
+            "state": "WALKING",
+            "x": -32.8,
+            "z": -21.04,
+            "origin": 230,
+            "dest": 247,
+            "routeLen": 17,
+            "failures": 0
+          },
+          {
+            "id": "P009",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": 24.72,
+            "z": -23.75,
+            "origin": 238,
+            "dest": 261,
+            "routeLen": 15,
+            "failures": 0
+          },
+          {
+            "id": "P010",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 28.54,
+            "z": -23.92,
+            "origin": 235,
+            "dest": 258,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P011",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": -23.72,
+            "z": -25.58,
+            "origin": 230,
+            "dest": 264,
+            "routeLen": 10,
+            "failures": 0
+          },
+          {
+            "id": "P012",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": -27.37,
+            "z": -29.68,
+            "origin": 234,
+            "dest": 229,
+            "routeLen": 13,
+            "failures": 0
+          },
+          {
+            "id": "P013",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -26.81,
+            "z": -21.7,
+            "origin": 234,
+            "dest": 235,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P014",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": -19.45,
+            "z": -21.47,
+            "origin": 234,
+            "dest": 265,
+            "routeLen": 11,
+            "failures": 0
+          },
+          {
+            "id": "P015",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 22.87,
+            "z": 16.92,
+            "origin": 258,
+            "dest": 237,
+            "routeLen": 16,
+            "failures": 0
+          },
+          {
+            "id": "P016",
+            "activity": "CIVIC_USER",
+            "state": "WALKING",
+            "x": -23.51,
+            "z": 30.93,
+            "origin": 248,
+            "dest": 253,
+            "routeLen": 12,
+            "failures": 0
+          },
+          {
+            "id": "P017",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -25.87,
+            "z": -22.86,
+            "origin": 230,
+            "dest": 258,
+            "routeLen": 24,
+            "failures": 0
+          },
+          {
+            "id": "P018",
+            "activity": "VISITOR",
+            "state": "WALKING",
+            "x": 10.59,
+            "z": -31.01,
+            "origin": 235,
+            "dest": 231,
+            "routeLen": 12,
+            "failures": 0
+          },
+          {
+            "id": "P019",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 20.44,
+            "z": 29.5,
+            "origin": 258,
+            "dest": 242,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P020",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": -23.27,
+            "z": -16.99,
+            "origin": 241,
+            "dest": 250,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P021",
+            "activity": "VISITOR",
+            "state": "WALKING",
+            "x": -23.45,
+            "z": -16.05,
+            "origin": 241,
+            "dest": 240,
+            "routeLen": 17,
+            "failures": 0
+          },
+          {
+            "id": "P022",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": -23.23,
+            "z": 18.53,
+            "origin": 249,
+            "dest": 260,
+            "routeLen": 10,
+            "failures": 0
+          },
+          {
+            "id": "P023",
+            "activity": "VISITOR",
+            "state": "WALKING",
+            "x": -31.95,
+            "z": 23.19,
+            "origin": 242,
+            "dest": 239,
+            "routeLen": 14,
+            "failures": 0
+          },
+          {
+            "id": "P024",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": 32.15,
+            "z": 19.06,
+            "origin": 257,
+            "dest": 231,
+            "routeLen": 19,
+            "failures": 0
+          },
+          {
+            "id": "P025",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": 23.73,
+            "z": 26.53,
+            "origin": 258,
+            "dest": 275,
+            "routeLen": 10,
+            "failures": 0
+          },
+          {
+            "id": "P026",
+            "activity": "CIVIC_USER",
+            "state": "WALKING",
+            "x": 26.15,
+            "z": -23.41,
+            "origin": 238,
+            "dest": 246,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P027",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 22.54,
+            "z": 25.46,
+            "origin": 258,
+            "dest": 234,
+            "routeLen": 24,
+            "failures": 0
+          },
+          {
+            "id": "P028",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": -23.27,
+            "z": -16.99,
+            "origin": 241,
+            "dest": 252,
+            "routeLen": 19,
+            "failures": 0
+          },
+          {
+            "id": "P029",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": 28.22,
+            "z": -21.78,
+            "origin": 238,
+            "dest": 236,
+            "routeLen": 9,
+            "failures": 0
+          },
+          {
+            "id": "P030",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": -19.28,
+            "z": -21.66,
+            "origin": 234,
+            "dest": 237,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P031",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -32.93,
+            "z": -21.58,
+            "origin": 229,
+            "dest": 249,
+            "routeLen": 19,
+            "failures": 0
+          },
+          {
+            "id": "P032",
+            "activity": "PARK_USER",
+            "state": "WALKING",
+            "x": -22.7,
+            "z": 20.2,
+            "origin": 242,
+            "dest": 274,
+            "routeLen": 15,
+            "failures": 0
+          },
+          {
+            "id": "P033",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 20.29,
+            "z": -25.55,
+            "origin": 235,
+            "dest": 249,
+            "routeLen": 23,
+            "failures": 0
+          },
+          {
+            "id": "P034",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -19.45,
+            "z": -21.25,
+            "origin": 234,
+            "dest": 258,
+            "routeLen": 24,
+            "failures": 0
+          },
+          {
+            "id": "P035",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": -25.6,
+            "z": 20.75,
+            "origin": 248,
+            "dest": 238,
+            "routeLen": 24,
+            "failures": 0
+          },
+          {
+            "id": "P036",
+            "activity": "RESIDENT",
+            "state": "WALKING",
+            "x": 18.27,
+            "z": 31.53,
+            "origin": 257,
+            "dest": 254,
+            "routeLen": 20,
+            "failures": 0
+          },
+          {
+            "id": "P037",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": 22.67,
+            "z": -14.46,
+            "origin": 237,
+            "dest": 252,
+            "routeLen": 15,
+            "failures": 0
+          },
+          {
+            "id": "P038",
+            "activity": "CIVIC_USER",
+            "state": "WALKING",
+            "x": -19.28,
+            "z": -21.66,
+            "origin": 234,
+            "dest": 243,
+            "routeLen": 17,
+            "failures": 0
+          },
+          {
+            "id": "P039",
+            "activity": "SHOPPER",
+            "state": "WALKING",
+            "x": 22.2,
+            "z": -21.29,
+            "origin": 235,
+            "dest": 252,
+            "routeLen": 17,
+            "failures": 0
+          },
+          {
+            "id": "P040",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": -24.67,
+            "z": -17.49,
+            "origin": 241,
+            "dest": 254,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P041",
+            "activity": "COMMUTER",
+            "state": "WALKING",
+            "x": -24.58,
+            "z": -17.46,
+            "origin": 241,
+            "dest": 254,
+            "routeLen": 18,
+            "failures": 0
+          },
+          {
+            "id": "P042",
+            "activity": "CIVIC_USER",
+            "state": "WALKING",
+            "x": -23.22,
+            "z": -20.2,
+            "origin": 241,
+            "dest": 244,
+            "routeLen": 20,
+            "failures": 0
+          }
+        ]
+      }
+    }
+  },
+  "interior": {
+    "interiorId": "lounge",
+    "interiorsVisible": true,
+    "pos": [
+      -40.5,
+      2.05,
+      -8.55
+    ],
+    "hallPanes": 2
+  },
+  "people": {
+    "population": 42,
+    "active": 42,
+    "drawn": 42,
+    "routeFailures": 0,
+    "reroutes": 0,
+    "stuck": 0,
+    "byActivity": {
+      "VISITOR": 5,
+      "COMMUTER": 6,
+      "RESIDENT": 14,
+      "CIVIC_USER": 5,
+      "PARK_USER": 6,
+      "SHOPPER": 6
+    },
+    "byState": {
+      "WALKING": 42
+    },
+    "net": {
+      "nodes": 277,
+      "doors": 31,
+      "crossings": 146,
+      "park": 18
+    },
+    "agents": [
+      {
+        "id": "P001",
+        "activity": "VISITOR",
+        "state": "WALKING",
+        "x": 10.26,
+        "z": 30.8,
+        "origin": 258,
+        "dest": 253,
+        "routeLen": 10,
+        "failures": 0
+      },
+      {
+        "id": "P002",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -0.51,
+        "z": -30.81,
+        "origin": 235,
+        "dest": 229,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P003",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -55.74,
+        "z": -30.81,
+        "origin": 230,
+        "dest": 229,
+        "routeLen": 11,
+        "failures": 0
+      },
+      {
+        "id": "P004",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -11.73,
+        "z": 30.81,
+        "origin": 248,
+        "dest": 257,
+        "routeLen": 20,
+        "failures": 0
+      },
+      {
+        "id": "P005",
+        "activity": "CIVIC_USER",
+        "state": "WALKING",
+        "x": -13.95,
+        "z": 20.18,
+        "origin": 248,
+        "dest": 246,
+        "routeLen": 19,
+        "failures": 0
+      },
+      {
+        "id": "P006",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -10.86,
+        "z": 20.19,
+        "origin": 242,
+        "dest": 235,
+        "routeLen": 25,
+        "failures": 0
+      },
+      {
+        "id": "P007",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 14.08,
+        "z": -20.18,
+        "origin": 238,
+        "dest": 249,
+        "routeLen": 23,
+        "failures": 0
+      },
+      {
+        "id": "P008",
+        "activity": "VISITOR",
+        "state": "WALKING",
+        "x": -32.81,
+        "z": -9.04,
+        "origin": 230,
+        "dest": 247,
+        "routeLen": 17,
+        "failures": 0
+      },
+      {
+        "id": "P009",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": 15,
+        "z": -20.39,
+        "origin": 238,
+        "dest": 261,
+        "routeLen": 15,
+        "failures": 0
+      },
+      {
+        "id": "P010",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 32.51,
+        "z": -13.74,
+        "origin": 235,
+        "dest": 258,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P011",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": -14.96,
+        "z": -20.5,
+        "origin": 230,
+        "dest": 264,
+        "routeLen": 10,
+        "failures": 0
+      },
+      {
+        "id": "P012",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -38.04,
+        "z": -31.26,
+        "origin": 234,
+        "dest": 229,
+        "routeLen": 13,
+        "failures": 0
+      },
+      {
+        "id": "P013",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -17.27,
+        "z": -28.35,
+        "origin": 234,
+        "dest": 235,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P014",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": -17.11,
+        "z": -10.61,
+        "origin": 234,
+        "dest": 265,
+        "routeLen": 11,
+        "failures": 0
+      },
+      {
+        "id": "P015",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 22.2,
+        "z": 5.04,
+        "origin": 258,
+        "dest": 237,
+        "routeLen": 16,
+        "failures": 0
+      },
+      {
+        "id": "P016",
+        "activity": "CIVIC_USER",
+        "state": "WALKING",
+        "x": -11.57,
+        "z": 30.81,
+        "origin": 248,
+        "dest": 253,
+        "routeLen": 12,
+        "failures": 0
+      },
+      {
+        "id": "P017",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -22.05,
+        "z": -12.4,
+        "origin": 230,
+        "dest": 258,
+        "routeLen": 24,
+        "failures": 0
+      },
+      {
+        "id": "P018",
+        "activity": "VISITOR",
+        "state": "WALKING",
+        "x": -0.51,
+        "z": -30.81,
+        "origin": 235,
+        "dest": 231,
+        "routeLen": 12,
+        "failures": 0
+      },
+      {
+        "id": "P019",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 9.83,
+        "z": 30.8,
+        "origin": 258,
+        "dest": 242,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P020",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": -22.19,
+        "z": -5.48,
+        "origin": 241,
+        "dest": 250,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P021",
+        "activity": "VISITOR",
+        "state": "WALKING",
+        "x": -17.94,
+        "z": -7.38,
+        "origin": 241,
+        "dest": 240,
+        "routeLen": 17,
+        "failures": 0
+      },
+      {
+        "id": "P022",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": -22.19,
+        "z": 6.64,
+        "origin": 249,
+        "dest": 260,
+        "routeLen": 10,
+        "failures": 0
+      },
+      {
+        "id": "P023",
+        "activity": "VISITOR",
+        "state": "WALKING",
+        "x": -32.82,
+        "z": 11.68,
+        "origin": 242,
+        "dest": 239,
+        "routeLen": 14,
+        "failures": 0
+      },
+      {
+        "id": "P024",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": 32.81,
+        "z": 7.83,
+        "origin": 257,
+        "dest": 231,
+        "routeLen": 19,
+        "failures": 0
+      },
+      {
+        "id": "P025",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": 15.04,
+        "z": 19.06,
+        "origin": 258,
+        "dest": 275,
+        "routeLen": 10,
+        "failures": 0
+      },
+      {
+        "id": "P026",
+        "activity": "CIVIC_USER",
+        "state": "WALKING",
+        "x": 22.44,
+        "z": -13.14,
+        "origin": 238,
+        "dest": 246,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P027",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 14.49,
+        "z": 18.3,
+        "origin": 258,
+        "dest": 234,
+        "routeLen": 24,
+        "failures": 0
+      },
+      {
+        "id": "P028",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": -22.19,
+        "z": -5.48,
+        "origin": 241,
+        "dest": 252,
+        "routeLen": 19,
+        "failures": 0
+      },
+      {
+        "id": "P029",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": 37.81,
+        "z": -28.36,
+        "origin": 238,
+        "dest": 236,
+        "routeLen": 9,
+        "failures": 0
+      },
+      {
+        "id": "P030",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -7.98,
+        "z": -20.19,
+        "origin": 234,
+        "dest": 237,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P031",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -32.8,
+        "z": -9.67,
+        "origin": 229,
+        "dest": 249,
+        "routeLen": 19,
+        "failures": 0
+      },
+      {
+        "id": "P032",
+        "activity": "PARK_USER",
+        "state": "WALKING",
+        "x": -10.99,
+        "z": 20.19,
+        "origin": 242,
+        "dest": 274,
+        "routeLen": 15,
+        "failures": 0
+      },
+      {
+        "id": "P033",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 10.89,
+        "z": -20.79,
+        "origin": 235,
+        "dest": 249,
+        "routeLen": 23,
+        "failures": 0
+      },
+      {
+        "id": "P034",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -8.39,
+        "z": -20.19,
+        "origin": 234,
+        "dest": 258,
+        "routeLen": 24,
+        "failures": 0
+      },
+      {
+        "id": "P035",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": -14.72,
+        "z": 20.24,
+        "origin": 248,
+        "dest": 238,
+        "routeLen": 24,
+        "failures": 0
+      },
+      {
+        "id": "P036",
+        "activity": "RESIDENT",
+        "state": "WALKING",
+        "x": 6.8,
+        "z": 30.83,
+        "origin": 257,
+        "dest": 254,
+        "routeLen": 20,
+        "failures": 0
+      },
+      {
+        "id": "P037",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": 22.2,
+        "z": -3.5,
+        "origin": 237,
+        "dest": 252,
+        "routeLen": 15,
+        "failures": 0
+      },
+      {
+        "id": "P038",
+        "activity": "CIVIC_USER",
+        "state": "WALKING",
+        "x": -7.98,
+        "z": -20.19,
+        "origin": 234,
+        "dest": 243,
+        "routeLen": 17,
+        "failures": 0
+      },
+      {
+        "id": "P039",
+        "activity": "SHOPPER",
+        "state": "WALKING",
+        "x": 22.2,
+        "z": -9.6,
+        "origin": 235,
+        "dest": 252,
+        "routeLen": 17,
+        "failures": 0
+      },
+      {
+        "id": "P040",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -22.19,
+        "z": -6.9,
+        "origin": 241,
+        "dest": 254,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P041",
+        "activity": "COMMUTER",
+        "state": "WALKING",
+        "x": -22.19,
+        "z": -6.82,
+        "origin": 241,
+        "dest": 254,
+        "routeLen": 18,
+        "failures": 0
+      },
+      {
+        "id": "P042",
+        "activity": "CIVIC_USER",
+        "state": "WALKING",
+        "x": -12.11,
+        "z": -20.18,
+        "origin": 241,
+        "dest": 244,
+        "routeLen": 20,
+        "failures": 0
+      }
+    ]
+  },
+  "errors": [],
+  "orbit": {
+    "stage": "orbit",
+    "camera": [
+      84,
+      72,
+      80
+    ],
+    "eagle": {
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "dist": 78,
+      "pitch": 0.55,
+      "yaw": 0.35
+    },
+    "calls": 48,
+    "tris": 47912,
+    "meshes": 288,
+    "visibleMeshes": 287,
+    "bodies": 1399,
+    "bodyTypes": {
+      "building": 93,
+      "hedge": 72,
+      "lamp": 96,
+      "tree": 125,
+      "seat": 8,
+      "bench": 4,
+      "basin": 1,
+      "interior": 23,
+      "boundary": 795,
+      "proc-building": 180,
+      "roundabout-island": 2
+    },
+    "people": {
+      "population": 42,
+      "active": 0,
+      "drawn": 0,
+      "byActivity": {
+        "VISITOR": 5,
+        "COMMUTER": 6,
+        "RESIDENT": 14,
+        "CIVIC_USER": 5,
+        "PARK_USER": 6,
+        "SHOPPER": 6
+      },
+      "byState": {
+        "WALKING": 42
+      }
+    },
+    "chunks": 177,
+    "name": "orbit"
+  },
+  "navigation": {
+    "entered": true,
+    "after": {
+      "stage": "eagle",
+      "transition": false,
+      "ws": false,
+      "interior": null
+    }
+  },
+  "consoleWarnings": [],
+  "consoleErrors": []
+}

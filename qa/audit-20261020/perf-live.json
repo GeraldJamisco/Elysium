@@ -1,0 +1,56 @@
+[
+  {
+    "name": "eagle-district-plan",
+    "calls": 67,
+    "tris": 1112194,
+    "meshes": 688,
+    "bodies": 1837,
+    "people": {
+      "active": 42,
+      "drawn": 12,
+      "routeFailures": 0,
+      "stuck": 0,
+      "reroutes": 0,
+      "mode": "aggregate",
+      "clusters": 12
+    },
+    "ms": 53.463333333283664,
+    "frames": 60
+  },
+  {
+    "name": "eagle-district-centre",
+    "calls": 73,
+    "tris": 1104134,
+    "meshes": 693,
+    "bodies": 1837,
+    "people": {
+      "active": 42,
+      "drawn": 11,
+      "routeFailures": 0,
+      "stuck": 0,
+      "reroutes": 0,
+      "mode": "aggregate",
+      "clusters": 11
+    },
+    "ms": 55.28500000014901,
+    "frames": 60
+  },
+  {
+    "name": "eagle-hall-and-park",
+    "calls": 98,
+    "tris": 1098679,
+    "meshes": 687,
+    "bodies": 1837,
+    "people": {
+      "active": 42,
+      "drawn": 42,
+      "routeFailures": 0,
+      "stuck": 0,
+      "reroutes": 0,
+      "mode": "individual",
+      "clusters": 0
+    },
+    "ms": 54.161666666716336,
+    "frames": 60
+  }
+]

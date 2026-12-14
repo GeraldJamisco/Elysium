@@ -1,0 +1,142 @@
+[
+  {
+    "name": "alt-090-individual",
+    "dist": 140,
+    "pitch": 0.87,
+    "expect": "individual",
+    "mode": "individual",
+    "drawn": 42,
+    "clusters": 0,
+    "camY": 107,
+    "cam": [
+      77,
+      107,
+      47.2
+    ],
+    "peopleVisible": true,
+    "width": 1280,
+    "height": 800,
+    "changed": 91,
+    "warm": 21,
+    "bbox": {
+      "minX": 387,
+      "minY": 239,
+      "maxX": 874,
+      "maxY": 668,
+      "w": 488,
+      "h": 430
+    }
+  },
+  {
+    "name": "alt-140-aggregate",
+    "dist": 220,
+    "pitch": 0.88,
+    "expect": "aggregate",
+    "mode": "aggregate",
+    "drawn": 15,
+    "clusters": 15,
+    "camY": 169.6,
+    "cam": [
+      119.5,
+      169.6,
+      73.3
+    ],
+    "peopleVisible": true,
+    "width": 1280,
+    "height": 800,
+    "changed": 255,
+    "warm": 201,
+    "bbox": {
+      "minX": 496,
+      "minY": 288,
+      "maxX": 784,
+      "maxY": 532,
+      "w": 289,
+      "h": 245
+    }
+  },
+  {
+    "name": "alt-220-aggregate",
+    "dist": 300,
+    "pitch": 0.75,
+    "expect": "aggregate",
+    "mode": "aggregate",
+    "drawn": 12,
+    "clusters": 12,
+    "camY": 204.5,
+    "cam": [
+      187.1,
+      204.5,
+      114.7
+    ],
+    "peopleVisible": true,
+    "width": 1280,
+    "height": 800,
+    "changed": 232,
+    "warm": 189,
+    "bbox": {
+      "minX": 544,
+      "minY": 326,
+      "maxX": 736,
+      "maxY": 473,
+      "w": 193,
+      "h": 148
+    }
+  },
+  {
+    "name": "alt-340-aggregate",
+    "dist": 420,
+    "pitch": 0.62,
+    "expect": "aggregate",
+    "mode": "aggregate",
+    "drawn": 11,
+    "clusters": 11,
+    "camY": 244,
+    "cam": [
+      291.4,
+      244,
+      178.7
+    ],
+    "peopleVisible": true,
+    "width": 1280,
+    "height": 800,
+    "changed": 213,
+    "warm": 158,
+    "bbox": {
+      "minX": 578,
+      "minY": 352,
+      "maxX": 668,
+      "maxY": 427,
+      "w": 91,
+      "h": 76
+    }
+  },
+  {
+    "name": "alt-500-aggregate",
+    "dist": 560,
+    "pitch": 0.47,
+    "expect": "aggregate",
+    "mode": "aggregate",
+    "drawn": 8,
+    "clusters": 8,
+    "camY": 253.6,
+    "cam": [
+      425.6,
+      253.6,
+      261
+    ],
+    "peopleVisible": true,
+    "width": 1280,
+    "height": 800,
+    "changed": 178,
+    "warm": 147,
+    "bbox": {
+      "minX": 598,
+      "minY": 369,
+      "maxX": 656,
+      "maxY": 412,
+      "w": 59,
+      "h": 44
+    }
+  }
+]

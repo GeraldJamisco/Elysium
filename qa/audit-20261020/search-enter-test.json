@@ -1,0 +1,21 @@
+{
+  "test": "Eagle search: Enter versus clicking the result",
+  "date": "2026-10-20",
+  "method": "Real DOM events against the running app: select Veridian Cap in the register, commit via .c-go, open Find a Place, type 'hall', then either dispatch Enter on #ns-input or click the result.",
+  "enter": {
+    "searchResults": ["Community Hall"],
+    "resultAfterKeydown": {
+      "stage": "walk",
+      "camera": [-22.25, 2.05, -8.55],
+      "note": "The first sample 200 ms after Enter was already walk; the camera was at the Hall arrival point, not at spawn. The key event both committed the search and reached the global Enter handler that descends from Eagle."
+    },
+    "expectedByDesign": "Search should keep the player in Eagle, ease the survey target to the Hall, and show 'press F to arrive'."
+  },
+  "click": {
+    "stage": "eagle",
+    "targetSamples": [[0,0,0], [0,0,0], [-0.11,0,-0.03], [-0.37,0,-0.09]],
+    "note": "Clicking the result keeps the stage in Eagle and starts the target ease. The harness frame rate is low, so only 0.4 m of the 1.1 s ease completed in 2.4 s of wall time; this is a measurement artefact, not the bug."
+  },
+  "source": "src/nav/search.js onKey(): the Enter branch calls preventDefault() and commit() but does not stopPropagation(), unlike Escape. src/main.js listens for Enter on window and calls onDescend() when stageState.current === 'eagle'.",
+  "classification": "Genuine input/UX conflict. Search navigation is functional (the player arrives at the Hall), but Enter bypasses the survey step and the documented F-to-arrive flow."
+}
